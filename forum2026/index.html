@@ -375,7 +375,8 @@ body.go .theme .qt{opacity:1}
 .btn,.tile,.dest,.place,.pn a{transition:transform .15s var(--ease),box-shadow .2s,background-color .2s}
 .btn:active,.tile:active,.dest:active,.place:active,.pn a:active{transform:scale(.97)}
 @media (hover:hover){.tile:hover,.dest:hover,.place:hover{box-shadow:0 4px 14px rgba(44,58,43,.10)}}
-@media (prefers-reduced-motion:reduce){.hero .rise,.hero .plate.rise{opacity:1;transform:none;clip-path:none;animation:none!important}.theme .qt{opacity:1;transition:none}.rv{opacity:1;transform:none;filter:none;transition:none}.steps li.rv .no{transform:none}}
+/* 동작 줄이기 설정(윈도우 '애니메이션 효과' 끔 등)에서도 움직임 없이 은은한 페이드만 */
+@media (prefers-reduced-motion:reduce){.hero .rise{transform:none}body.go .hero .rise{animation:fadeonly .9s ease var(--d,0s) forwards}.hero .plate.rise{clip-path:none}body.go .hero .plate.rise{animation:fadeonly 1s ease var(--d,0s) forwards}@keyframes fadeonly{from{opacity:0}to{opacity:1}}.rv{transform:none;filter:none;transition:opacity .7s ease;transition-delay:var(--dl,0s)}.steps li.rv .no{transform:none}}
 /* tab bar */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .tabbar .wrap{display:grid;grid-template-columns:repeat(4,1fr);height:60px}
@@ -754,7 +755,7 @@ body.go .theme .qt{opacity:1}
   RV.forEach(function(el){ if(el) el.classList.add('rv'); });
   var io=null, reduce=false;
   try{ reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
-  if('IntersectionObserver' in window && !reduce){
+  if('IntersectionObserver' in window){
     io=new IntersectionObserver(function(es){
       var vis=es.filter(function(x){return x.isIntersecting;}).sort(function(a,b){return a.boundingClientRect.top-b.boundingClientRect.top;});
       vis.forEach(function(x,k){ x.target.style.setProperty('--dl',Math.min(k,6)*70+'ms'); x.target.classList.add('in'); io.unobserve(x.target); });
@@ -767,7 +768,8 @@ body.go .theme .qt{opacity:1}
     var f=document.querySelector('.foot'); if(f){ f.classList.remove('in'); io.observe(f); }
   }
   window.__arm=arm;
-  requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.body.classList.add('go'); }); });
+  function startIntro(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.body.classList.add('go'); }); }); }
+  if(document.hidden){ document.addEventListener('visibilitychange',function v(){ if(!document.hidden){ document.removeEventListener('visibilitychange',v); startIntro(); } }); } else startIntro();
   renderTime(); setInterval(renderTime,30000);
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) renderTime(); });
   addEventListener('pageshow',renderTime);
