@@ -35,14 +35,14 @@ async function toSheet(rec) {
   const body = JSON.stringify({ secret, row: { ...rec, at_kst: kst(new Date(rec.at)) } });
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
-      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 20000);
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 45000);
       const res = await fetch(url, { method: 'POST', redirect: 'follow', signal: ctl.signal,
         headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
       clearTimeout(t);
       const txt = await res.text();
       if (txt.includes('"ok":true')) return true;
       console.error('sheet append failed', attempt, res.status, txt.slice(0, 200));
-    } catch (e) { console.error('sheet append error', attempt, e?.message); }
+    } catch (e) { console.error('sheet append error', attempt, e?.message); if (e?.name === 'AbortError') return false; }
     if (attempt === 1) await new Promise((r) => setTimeout(r, 800));
   }
   return false;
