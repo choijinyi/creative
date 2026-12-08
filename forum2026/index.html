@@ -213,6 +213,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .dl .q{font-family:var(--display);font-weight:500}
 .dl small{display:block;font-size:var(--fs-xs);color:var(--muted);margin-top:3px}
 .dl .st{font-size:var(--fs-xs);color:var(--muted);white-space:nowrap;padding-top:2px}
+.dl+.dl{margin-top:10px}
+.dl li.gh{display:block;background:var(--bg,transparent);padding:12px 14px 10px}
+.dl li.gh b{font-size:var(--fs-s);font-weight:800}
+.dl li:has(> a.f){display:block;padding:0}
+.dl a.f{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:start;padding:14px;color:inherit;text-decoration:none;min-height:44px}
+.dl a.f:active{background:color-mix(in srgb,var(--sprout) 20%,var(--paper))}
+.dl a.f .st{text-align:right;line-height:1.35}
+.dl li[hidden]{display:none}
 
 /* floors */
 .map{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:12px 8px 6px}
@@ -446,7 +454,7 @@ body.go .theme .qt{opacity:1}
         <hr>
         <p class="kind">발제 2</p><p class="q">「분단의 현실에서 평화의 미래로, 통일교육의 방향 모색」</p>
         <dl class="ppl"><dt>발제</dt><dd>윤철기 교수 <span class="o">(서울교육대학교 윤리교육과)</span></dd></dl>
-        <span class="rowlink off">발제문<span>준비 중</span></span></article></div>
+        <a class="rowlink" href="#docs" data-anchor="d-k1">발제문<span>PDF 2개</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></article></div>
     <div class="it" data-s="11:30" data-e="12:10"><p class="tm">11:30~12:10</p>
       <article class="card"><h2>종합토론 및 오픈마이크</h2>
         <p class="q">「갈등을 넘어 공존을 위한 역사·평화·통일교육의 실천 과제」</p>
@@ -466,9 +474,9 @@ body.go .theme .qt{opacity:1}
 <main class="wrap page">
   <div class="livebar" data-s="13:10" data-e="14:20" hidden>지금 진행 중<span>14:20 종료</span></div>
   <div class="intro"><p>세션 세 개가 동시에 열립니다. 명찰에 적힌 장소로 이동해 주세요.</p></div>
-  <article class="card" id="s21"><div class="chead"><span class="cell" aria-hidden="true">1</span><span class="lab">세션 1</span></div><h2>학생 체험 발표(역사·독도·해양)</h2><p class="q">「역사의 현장에서 배우고, 평화·통일의 미래를 꿈꾸다」</p><dl class="ppl"><dt>진행</dt><dd>구지숙 장학사</dd></dl><a class="place" href="#r-conf"><span class="fl-tag fl-3">3층</span><b>컨퍼런스룸</b><em>가는 길</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><span class="rowlink off">발표 자료<span>준비 중</span></span></article>
-<article class="card" id="s22"><div class="chead"><span class="cell" aria-hidden="true">2</span><span class="lab">세션 2</span></div><h2>교원 수업 사례 나눔(역사)</h2><p class="q">「수업으로 잇는 역사, 실천으로 여는 평화」</p><dl class="ppl"><dt>진행</dt><dd>방대광 <span class="o">(고려대사대부고)</span></dd><dt>발표</dt><dd>오은정 수석교사 <span class="o">(신성초)</span><br>최석한 <span class="o">(상계제일중)</span><br>강태원 <span class="o">(언남고)</span></dd></dl><a class="place" href="#r-edu23"><span class="fl-tag fl-3">3층</span><b>교육실 2·3</b><em>가는 길</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><span class="rowlink off">발표 자료<span>준비 중</span></span></article>
-<article class="card" id="s23"><div class="chead"><span class="cell" aria-hidden="true">3</span><span class="lab">세션 3</span></div><h2>교원 수업 사례 나눔(평화·통일)</h2><p class="q">「교실에서 배우는 평화, 함께 그리는 통일」</p><dl class="ppl"><dt>진행</dt><dd>홍현진 교사 <span class="o">(서울국제고)</span></dd><dt>발표</dt><dd>차선영 교감 <span class="o">(동덕여중)</span><br>유서현 <span class="o">(오금초)</span><br>백인하 <span class="o">(반원초)</span><br>최유나 <span class="o">(덕원중)</span><br>최주원 <span class="o">(세그루패션디자인고)</span></dd></dl><a class="place" href="#r-b1d03"><span class="fl-tag fl-b">지하1층</span><b>회의실 B1D-03</b><em>가는 길</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><span class="rowlink off">발표 자료<span>준비 중</span></span></article>
+  <article class="card" id="s21"><div class="chead"><span class="cell" aria-hidden="true">1</span><span class="lab">세션 1</span></div><h2>학생 체험 발표(역사·독도·해양)</h2><p class="q">「역사의 현장에서 배우고, 평화·통일의 미래를 꿈꾸다」</p><dl class="ppl"><dt>진행</dt><dd>구지숙 장학사</dd></dl><a class="place" href="#r-conf"><span class="fl-tag fl-3">3층</span><b>컨퍼런스룸</b><em>가는 길</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><a class="rowlink" href="#docs" data-anchor="d-s21">발표 자료<span>PDF 8개</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></article>
+<article class="card" id="s22"><div class="chead"><span class="cell" aria-hidden="true">2</span><span class="lab">세션 2</span></div><h2>교원 수업 사례 나눔(역사)</h2><p class="q">「수업으로 잇는 역사, 실천으로 여는 평화」</p><dl class="ppl"><dt>진행</dt><dd>방대광 <span class="o">(고려대사대부고)</span></dd><dt>발표</dt><dd>오은정 수석교사 <span class="o">(신성초)</span><br>최석한 <span class="o">(상계제일중)</span><br>강태원 <span class="o">(언남고)</span></dd></dl><a class="place" href="#r-edu23"><span class="fl-tag fl-3">3층</span><b>교육실 2·3</b><em>가는 길</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><a class="rowlink" href="#docs" data-anchor="d-s22">발표 자료<span>PDF 3개</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></article>
+<article class="card" id="s23"><div class="chead"><span class="cell" aria-hidden="true">3</span><span class="lab">세션 3</span></div><h2>교원 수업 사례 나눔(평화·통일)</h2><p class="q">「교실에서 배우는 평화, 함께 그리는 통일」</p><dl class="ppl"><dt>진행</dt><dd>홍현진 교사 <span class="o">(서울국제고)</span></dd><dt>발표</dt><dd>차선영 교감 <span class="o">(동덕여중)</span><br>유서현 <span class="o">(오금초)</span><br>백인하 <span class="o">(반원초)</span><br>최유나 <span class="o">(덕원중)</span><br>최주원 <span class="o">(세그루패션디자인고)</span></dd></dl><a class="place" href="#r-b1d03"><span class="fl-tag fl-b">지하1층</span><b>회의실 B1D-03</b><em>가는 길</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><a class="rowlink" href="#docs" data-anchor="d-s23">발표 자료<span>PDF 5개</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></article>
   <nav class="pn" aria-label="마당 이동"><a href="#m1"><small>이전</small>첫째 마당</a><a class="nx" href="#m3"><small>다음</small>셋째 마당</a></nav>
 </main>
 </div>
@@ -479,8 +487,8 @@ body.go .theme .qt{opacity:1}
 <main class="wrap page">
   <div class="livebar" data-s="14:30" data-e="15:40" hidden>지금 진행 중<span>15:40 종료</span></div>
   <div class="intro"><p>14:20~14:30 휴식 시간에 명찰에 적힌 셋째 마당 장소로 이동해 주세요.</p></div>
-  <article class="card" id="s31"><div class="chead"><span class="cell" aria-hidden="true">1</span><span class="lab">세션 1</span></div><h2>교육지원청별 역사교육 성과 공유</h2><dl class="ppl"><dt>진행</dt><dd>곽유정 장학사</dd></dl><a class="place" href="#r-edu23"><span class="fl-tag fl-3">3층</span><b>교육실 2·3</b><em>가는 길</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><span class="rowlink off">발표 자료<span>준비 중</span></span></article>
-<article class="card" id="s32"><div class="chead"><span class="cell" aria-hidden="true">2</span><span class="lab">세션 2</span></div><h2>역사교육자료센터 활용 수업</h2><p class="q">「아카이브에서 찾고, 메타버스로 체험하는 역사 수업」</p><dl class="ppl"><dt>진행</dt><dd>최세경 주무관</dd><dt>발표</dt><dd>김동은, 강민지</dd></dl><a class="place" href="#r-edu1"><span class="fl-tag fl-3">3층</span><b>교육실 1(PC실)</b><em>가는 길</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><span class="rowlink off">발표 자료<span>준비 중</span></span></article>
+  <article class="card" id="s31"><div class="chead"><span class="cell" aria-hidden="true">1</span><span class="lab">세션 1</span></div><h2>교육지원청별 역사교육 성과 공유</h2><dl class="ppl"><dt>진행</dt><dd>곽유정 장학사</dd></dl><a class="place" href="#r-edu23"><span class="fl-tag fl-3">3층</span><b>교육실 2·3</b><em>가는 길</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><a class="rowlink" href="#docs" data-anchor="d-s31">발표 자료<span>PDF 11개</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></article>
+<article class="card" id="s32"><div class="chead"><span class="cell" aria-hidden="true">2</span><span class="lab">세션 2</span></div><h2>역사교육자료센터 활용 수업</h2><p class="q">「아카이브에서 찾고, 메타버스로 체험하는 역사 수업」</p><dl class="ppl"><dt>진행</dt><dd>최세경 주무관</dd><dt>발표</dt><dd>김동은, 강민지</dd></dl><a class="place" href="#r-edu1"><span class="fl-tag fl-3">3층</span><b>교육실 1(PC실)</b><em>가는 길</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><a class="rowlink" href="#docs" data-anchor="d-s32">발표 자료<span>PDF 2개</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></article>
 <article class="card" id="s33"><div class="chead"><span class="cell" aria-hidden="true">3</span><span class="lab">세션 3</span></div><h2>학생 롤게임 통일 토론</h2><dl class="ppl"><dt>진행</dt><dd>홍현진 장학사</dd></dl><a class="place" href="#r-conf"><span class="fl-tag fl-3">3층</span><b>컨퍼런스룸</b><em>가는 길</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></article>
 <article class="card" id="s34"><div class="chead"><span class="cell" aria-hidden="true">4</span><span class="lab">세션 4</span></div><h2>평화·통일교육 자료 전시</h2><dl class="ppl"><dt>구성</dt><dd>통일교육버스 전시물 · 영상</dd></dl><a class="place" href="#r-lounge"><span class="fl-tag fl-b">지하1층</span><b>라운지</b><em>가는 길</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></article>
   <nav class="pn" aria-label="마당 이동"><a href="#m2"><small>이전</small>둘째 마당</a><a class="nx" href="#floors"><small>다음</small>층별 안내</a></nav>
@@ -491,22 +499,59 @@ body.go .theme .qt{opacity:1}
 <div class="view" lang="ko" data-view="docs" data-title="발제·발표 자료">
 <header class="bar"><div class="wrap"><button class="back" type="button" aria-label="뒤로 가기"><svg aria-hidden="true"><use href="#i-back"/></svg></button><h1 tabindex="-1">발제·발표 자료</h1></div><div class="ruler" aria-hidden="true"></div></header>
 <main class="wrap page">
-  <p class="notice">발제문과 세션 자료는 준비되는 대로 이 화면에 연결됩니다.</p>
+  <p class="notice">항목을 누르면 PDF가 새 창으로 열립니다. 파일이 크면 열리는 데 시간이 조금 걸릴 수 있으니, 무료 와이파이(SEN_WiFi_Free)에 연결해 이용해 주세요.</p>
   <h2 class="sec">첫째 마당 <small>주제별 발표</small></h2>
   <ul class="dl">
-    <li id="d-k1"><span class="cell" aria-hidden="true">1</span><div><b class="q">「역사부정과 혐오의 현실, 역사교육의 역할과 과제」</b><small>김정인 교수(춘천교육대학교 사회과교육과)</small></div><span class="st">준비 중</span></li>
-    <li id="d-k2"><span class="cell" aria-hidden="true">2</span><div><b class="q">「분단의 현실에서 평화의 미래로, 통일교육의 방향 모색」</b><small>윤철기 교수(서울교육대학교 윤리교육과)</small></div><span class="st">준비 중</span></li>
+    <li id="d-k1" class="gh"><div><b>발제문</b><small>1층 대강당 · 10:00~12:10</small></div></li>
+    <li><a class="f" href="/docs/1-1.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">1</span><div><b class="q">「역사부정과 혐오의 현실, 역사교육의 역할과 과제」</b><small>김정인 교수(춘천교육대학교 사회과교육과)</small></div><span class="st">PDF 34쪽<br>4.5MB</span></a></li>
+    <li id="d-k2" hidden></li>
+    <li><a class="f" href="/docs/1-2.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">2</span><div><b class="q">「분단의 현실에서 평화의 미래로, 통일교육의 방향 모색」</b><small>윤철기 교수(서울교육대학교 윤리교육과)</small></div><span class="st">PDF 60쪽<br>7.3MB</span></a></li>
   </ul>
   <h2 class="sec">둘째 마당</h2>
   <ul class="dl">
-    <li id="d-s21"><span class="cell" aria-hidden="true">1</span><div><b>학생 체험 발표(역사·독도·해양)</b><small>진행 구지숙 장학사</small></div><span class="st">준비 중</span></li>
-    <li id="d-s22"><span class="cell" aria-hidden="true">2</span><div><b>교원 수업 사례 나눔(역사)</b><small>발표 오은정 수석교사, 최석한, 강태원</small></div><span class="st">준비 중</span></li>
-    <li id="d-s23"><span class="cell" aria-hidden="true">3</span><div><b>교원 수업 사례 나눔(평화·통일)</b><small>발표 차선영 교감, 유서현, 백인하, 최유나, 최주원</small></div><span class="st">준비 중</span></li>
+    <li id="d-s21" class="gh"><div><b>세션 1 · 학생 체험 발표(역사·독도·해양)</b><small>진행 구지숙 장학사</small></div></li>
+    <li><a class="f" href="/docs/2-1-01.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">1</span><div><b>1권역 도쿄</b><small>김민결·박정현·김시원</small></div><span class="st">PDF 16쪽<br>4.8MB</span></a></li>
+    <li><a class="f" href="/docs/2-1-02.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">2</span><div><b>2권역 하얼빈–연길 ①</b><small>이시니(배화여고)</small></div><span class="st">PDF 11쪽<br>1.6MB</span></a></li>
+    <li><a class="f" href="/docs/2-1-03.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">3</span><div><b>2권역 하얼빈–연길 ②</b><small>안희탁(광성고)</small></div><span class="st">PDF 17쪽<br>3.3MB</span></a></li>
+    <li><a class="f" href="/docs/2-1-04.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">4</span><div><b>3권역 충칭–시안 ①</b><small>이진우(서울금융고)</small></div><span class="st">PDF 10쪽<br>1.2MB</span></a></li>
+    <li><a class="f" href="/docs/2-1-05.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">5</span><div><b>3권역 충칭–시안 ②</b><small>배희수(서울신정고)</small></div><span class="st">PDF 8쪽<br>1.0MB</span></a></li>
+    <li><a class="f" href="/docs/2-1-06.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">6</span><div><b>4권역 상하이–난징</b><small>최온우·송지호</small></div><span class="st">PDF 29쪽<br>5.1MB</span></a></li>
+    <li><a class="f" href="/docs/2-1-07.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">7</span><div><b>서울학생 독도 탐방</b><small>우동균·강민준</small></div><span class="st">PDF 22쪽<br>3.1MB</span></a></li>
+    <li><a class="f" href="/docs/2-1-08.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">8</span><div><b>서울학생 선상 해양평화 캠프</b><small>최강희·최승건</small></div><span class="st">PDF 16쪽<br>4.1MB</span></a></li>
+  </ul>
+  <ul class="dl">
+    <li id="d-s22" class="gh"><div><b>세션 2 · 교원 수업 사례 나눔(역사)</b><small>진행 방대광(고려대사대부고)</small></div></li>
+    <li><a class="f" href="/docs/2-2-01.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">1</span><div><b>몸으로 겪는 해방과 분단, 대화로 여는 평화</b><small>오은정 수석교사(서울신성초)</small></div><span class="st">PDF 13쪽<br>1.4MB</span></a></li>
+    <li><a class="f" href="/docs/2-2-02.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">2</span><div><b>'선택한' 평화와 '강요된' 평화</b><small>최석한 교사(상계제일중)</small></div><span class="st">PDF 34쪽<br>4.3MB</span></a></li>
+    <li><a class="f" href="/docs/2-2-03.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">3</span><div><b>평화의 조건과 가능성을 살펴보는 제주 4·3 역사 수업</b><small>강태원 교사(언남고)</small></div><span class="st">PDF 25쪽<br>4.4MB</span></a></li>
+  </ul>
+  <ul class="dl">
+    <li id="d-s23" class="gh"><div><b>세션 3 · 교원 수업 사례 나눔(평화·통일)</b><small>진행 홍현진 교사(서울국제고)</small></div></li>
+    <li><a class="f" href="/docs/2-3-01.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">1</span><div><b>역사를 배우고, 현장을 만나고, 자유로운 공존을 상상하다</b><small>차선영 교감(동덕여중)</small></div><span class="st">PDF 13쪽<br>1.3MB</span></a></li>
+    <li><a class="f" href="/docs/2-3-02.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">2</span><div><b>5학년 '통일 한반도 미래 직업 위키백과' 수업 사례</b><small>유서현 교사(서울오금초)</small></div><span class="st">PDF 22쪽<br>4.8MB</span></a></li>
+    <li><a class="f" href="/docs/2-3-03.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">3</span><div><b>우리는 교실에서 정말 토론하고 있는가?</b><small>백인하 교사(서울반원초)</small></div><span class="st">PDF 17쪽<br>2.1MB</span></a></li>
+    <li><a class="f" href="/docs/2-3-04.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">4</span><div><b>통일에서 삶까지의 거리, 분단을 넘어 평화 공동체 상상하기</b><small>최유나 교사(덕원중)</small></div><span class="st">PDF 20쪽<br>2.6MB</span></a></li>
+    <li><a class="f" href="/docs/2-3-05.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">5</span><div><b>3일의 체험을 1년의 배움으로</b><small>최주원 교사(서울세그루패션디자인고)</small></div><span class="st">PDF 36쪽<br>7.7MB</span></a></li>
   </ul>
   <h2 class="sec">셋째 마당</h2>
   <ul class="dl">
-    <li id="d-s31"><span class="cell" aria-hidden="true">1</span><div><b>교육지원청별 역사교육 성과 공유</b><small>진행 곽유정 장학사</small></div><span class="st">준비 중</span></li>
-    <li id="d-s32"><span class="cell" aria-hidden="true">2</span><div><b>역사교육자료센터 활용 수업</b><small>발표 김동은, 강민지</small></div><span class="st">준비 중</span></li>
+    <li id="d-s31" class="gh"><div><b>세션 1 · 교육지원청별 역사교육 성과 공유</b><small>진행 곽유정 장학사</small></div></li>
+    <li><a class="f" href="/docs/3-1-01.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">1</span><div><b>동부교육지원청</b><small>임윤정</small></div><span class="st">PDF 10쪽<br>2.3MB</span></a></li>
+    <li><a class="f" href="/docs/3-1-02.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">2</span><div><b>서부교육지원청</b><small>이수현</small></div><span class="st">PDF 12쪽<br>1.8MB</span></a></li>
+    <li><a class="f" href="/docs/3-1-03.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">3</span><div><b>남부교육지원청</b><small>김빈</small></div><span class="st">PDF 15쪽<br>2.0MB</span></a></li>
+    <li><a class="f" href="/docs/3-1-04.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">4</span><div><b>북부교육지원청</b><small>임항섭</small></div><span class="st">PDF 24쪽<br>5.5MB</span></a></li>
+    <li><a class="f" href="/docs/3-1-05.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">5</span><div><b>중부교육지원청</b><small>김성욱</small></div><span class="st">PDF 17쪽<br>3.6MB</span></a></li>
+    <li><a class="f" href="/docs/3-1-06.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">6</span><div><b>강동송파교육지원청</b><small>박누리</small></div><span class="st">PDF 18쪽<br>3.7MB</span></a></li>
+    <li><a class="f" href="/docs/3-1-07.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">7</span><div><b>강서양천교육지원청</b><small>윤미정</small></div><span class="st">PDF 14쪽<br>1.4MB</span></a></li>
+    <li><a class="f" href="/docs/3-1-08.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">8</span><div><b>강남서초교육지원청</b><small>김현성</small></div><span class="st">PDF 11쪽<br>2.6MB</span></a></li>
+    <li><a class="f" href="/docs/3-1-09.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">9</span><div><b>동작관악교육지원청</b><small>유동</small></div><span class="st">PDF 10쪽<br>1.6MB</span></a></li>
+    <li><a class="f" href="/docs/3-1-10.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">10</span><div><b>성동광진교육지원청</b><small>이소연</small></div><span class="st">PDF 18쪽<br>4.4MB</span></a></li>
+    <li><a class="f" href="/docs/3-1-11.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">11</span><div><b>성북강북교육지원청</b><small>김신아</small></div><span class="st">PDF 15쪽<br>2.5MB</span></a></li>
+  </ul>
+  <ul class="dl">
+    <li id="d-s32" class="gh"><div><b>세션 2 · 역사교육자료센터 활용 수업</b><small>진행 최세경 주무관</small></div></li>
+    <li><a class="f" href="/docs/3-2-01.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">1</span><div><b>메타버스 역사교육자료 1차 콘텐츠 시연 및 연수</b><small>김동은 교사(번동중)</small></div><span class="st">PDF 32쪽<br>3.7MB</span></a></li>
+    <li><a class="f" href="/docs/3-2-02.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">2</span><div><b>2026 역사교육 아카이브 소개</b><small>강민지 교사(양강중)</small></div><span class="st">PDF 6쪽<br>841KB</span></a></li>
   </ul>
 </main>
 </div>
@@ -613,7 +658,7 @@ body.go .theme .qt{opacity:1}
 (function(){
   document.documentElement.lang='ko';
   var BASE='2026 역사·평화·통일교육 포럼';
-  var DOCS_READY=false; // 발제문·세션 자료 연결 후 true
+  var DOCS_READY=true; // 12/9 자료 31개 연결
   var views={}, scrollMem={}, cur=null, idx=0, goingBack=false, pending=null;
   document.querySelectorAll('.view').forEach(function(v){views[v.dataset.view]=v;});
 
