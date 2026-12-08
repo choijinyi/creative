@@ -85,13 +85,9 @@ async function exportData(request) {
   });
 }
 
-export default async function handler(request) {
-  try {
-    if (request.method === 'POST') return await save(request);
-    if (request.method === 'GET') return await exportData(request);
-    return json({ error: 'method' }, 405);
-  } catch (e) {
-    console.error(e);
-    return json({ error: 'server' }, 500);
-  }
+async function wrap(fn, request) {
+  try { return await fn(request); }
+  catch (e) { console.error(e); return json({ error: 'server' }, 500); }
 }
+export function POST(request) { return wrap(save, request); }
+export function GET(request) { return wrap(exportData, request); }
