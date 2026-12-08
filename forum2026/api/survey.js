@@ -18,6 +18,30 @@ const cell = (v) => {
   return /[",\n\r]/.test(safe) ? '"' + safe.replace(/"/g, '""') + '"' : safe;
 };
 
+async function toBlob(rec, now) {
+  try {
+    const name = PREFIX + now.toISOString().replace(/[:.]/g, '-') + '.json';
+    await put(name, JSON.stringify(rec), { access: 'private', addRandomSuffix: true, contentType: 'application/json' });
+    return true;
+  } catch (e) { console.error('blob save failed', e?.message); return false; }
+}
+
+// 구글 시트(Apps Script 웹앱)로 한 줄 추가 — SHEET_URL·SHEET_SECRET 환경변수가 있을 때만
+async function toSheet(rec) {
+  const url = process.env.SHEET_URL, secret = process.env.SHEET_SECRET;
+  if (!url || !secret) return false;
+  try {
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 9000);
+    const res = await fetch(url, { method: 'POST', redirect: 'follow', signal: ctl.signal,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ secret, row: { ...rec, at_kst: kst(new Date(rec.at)) } }) });
+    clearTimeout(t);
+    const txt = await res.text();
+    if (!txt.includes('"ok":true')) { console.error('sheet append failed', res.status, txt.slice(0, 200)); return false; }
+    return true;
+  } catch (e) { console.error('sheet append error', e?.message); return false; }
+}
+
 async function save(request) {
   let b;
   try { b = await request.json(); } catch { return json({ error: 'bad json' }, 400); }
@@ -40,8 +64,8 @@ async function save(request) {
     ...scores,
     comment: String(b.comment || '').slice(0, 2000),
   };
-  const name = PREFIX + now.toISOString().replace(/[:.]/g, '-') + '.json';
-  await put(name, JSON.stringify(rec), { access: 'private', addRandomSuffix: true, contentType: 'application/json' });
+  const [blobOk, sheetOk] = await Promise.all([toBlob(rec, now), toSheet(rec)]);
+  if (!blobOk && !sheetOk) return json({ error: 'store' }, 500);
   return json({ ok: true });
 }
 
