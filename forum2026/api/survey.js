@@ -32,16 +32,20 @@ async function toBlob(rec, now) {
 async function toSheet(rec) {
   const url = process.env.SHEET_URL, secret = process.env.SHEET_SECRET;
   if (!url || !secret) return false;
-  try {
-    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 9000);
-    const res = await fetch(url, { method: 'POST', redirect: 'follow', signal: ctl.signal,
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ secret, row: { ...rec, at_kst: kst(new Date(rec.at)) } }) });
-    clearTimeout(t);
-    const txt = await res.text();
-    if (!txt.includes('"ok":true')) { console.error('sheet append failed', res.status, txt.slice(0, 200)); return false; }
-    return true;
-  } catch (e) { console.error('sheet append error', e?.message); return false; }
+  const body = JSON.stringify({ secret, row: { ...rec, at_kst: kst(new Date(rec.at)) } });
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 20000);
+      const res = await fetch(url, { method: 'POST', redirect: 'follow', signal: ctl.signal,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
+      clearTimeout(t);
+      const txt = await res.text();
+      if (txt.includes('"ok":true')) return true;
+      console.error('sheet append failed', attempt, res.status, txt.slice(0, 200));
+    } catch (e) { console.error('sheet append error', attempt, e?.message); }
+    if (attempt === 1) await new Promise((r) => setTimeout(r, 800));
+  }
+  return false;
 }
 
 async function save(request) {
@@ -119,5 +123,6 @@ async function wrap(fn, request) {
   try { return await fn(request); }
   catch (e) { console.error(e); return json({ error: 'server' }, 500); }
 }
+export const maxDuration = 60;
 export function POST(request) { return wrap(save, request); }
 export function GET(request) { return wrap(exportData, request); }
