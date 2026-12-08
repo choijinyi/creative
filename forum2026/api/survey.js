@@ -3,8 +3,10 @@ import { put, list, get } from '@vercel/blob';
 
 const PREFIX = 'forum2026-survey/';
 const POS = ['교장/교감', '교사', '수석교사', '교육전문직원', '학생', '기타'];
-const S2 = ['학생 체험 발표', '역사 수업 사례 나눔', '평화·통일 수업 사례 나눔'];
-const S3 = ['교육지원청 성과 공유', '역사교육자료센터 활용 수업방안', '롤게임 통일 토론', '자료 전시 관람'];
+const NO = '참여 안 함';
+const S1 = ['참여', NO];
+const S2 = ['학생 체험 발표', '역사 수업 사례 나눔', '평화·통일 수업 사례 나눔', NO];
+const S3 = ['교육지원청 성과 공유', '역사교육자료센터 활용 수업방안', '롤게임 통일 토론', '자료 전시 관람', NO];
 const QS = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'];
 const QLABEL = ['역량강화 도움', '첫째마당 만족', '둘째마당 만족', '셋째마당 만족', '운영 만족', '전반 만족'];
 
@@ -47,9 +49,12 @@ async function save(request) {
   try { b = await request.json(); } catch { return json({ error: 'bad json' }, 400); }
   if (!b || typeof b !== 'object') return json({ error: 'bad body' }, 400);
   if (b.website) return json({ ok: true }); // 스팸 봇: 저장하지 않고 성공처럼 응답
-  if (!POS.includes(b.position) || !S2.includes(b.s2) || !S3.includes(b.s3)) return json({ error: 'invalid' }, 400);
+  if (!POS.includes(b.position) || !S1.includes(b.s1) || !S2.includes(b.s2) || !S3.includes(b.s3)) return json({ error: 'invalid' }, 400);
+  const went = { q2: b.s1 !== NO, q3: b.s2 !== NO, q4: b.s3 !== NO };
+  if (!went.q2 && !went.q3 && !went.q4) return json({ error: 'no session' }, 400);
   const scores = {};
   for (const q of QS) {
+    if (q in went && !went[q]) { scores[q] = ''; continue; } // 참여하지 않은 마당은 빈칸
     const n = Number(b[q]);
     if (!Number.isInteger(n) || n < 1 || n > 5) return json({ error: 'invalid ' + q }, 400);
     scores[q] = n;
@@ -59,6 +64,7 @@ async function save(request) {
     at: now.toISOString(),
     position: b.position,
     position_etc: b.position === '기타' ? String(b.position_etc || '').slice(0, 40) : '',
+    s1: b.s1,
     s2: b.s2,
     s3: b.s3,
     ...scores,
@@ -96,9 +102,9 @@ async function exportData(request) {
   const rows = await readAll();
   if (url.searchParams.get('format') === 'json') return json({ count: rows.length, rows });
   if (url.searchParams.get('format') === 'count') return json({ count: rows.length });
-  const head = ['번호', '응답시각(KST)', '직위', '직위(기타)', '둘째 마당 세션', '셋째 마당 세션', ...QLABEL, '자유 의견'];
+  const head = ['번호', '응답시각(KST)', '직위', '직위(기타)', '첫째 마당', '둘째 마당 세션', '셋째 마당 세션', ...QLABEL, '자유 의견'];
   const lines = [head.map(cell).join(',')];
-  rows.forEach((r, i) => lines.push([i + 1, kst(new Date(r.at)), r.position, r.position_etc, r.s2, r.s3, ...QS.map((q) => r[q]), r.comment].map(cell).join(',')));
+  rows.forEach((r, i) => lines.push([i + 1, kst(new Date(r.at)), r.position, r.position_etc, r.s1 || '', r.s2, r.s3, ...QS.map((q) => r[q]), r.comment].map(cell).join(',')));
   const body = '﻿' + lines.join('\r\n') + '\r\n';
   return new Response(body, {
     headers: {

@@ -72,6 +72,11 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--forest-2);outline-
 .msg p{color:var(--muted);font-size:15px}
 .msg a{color:var(--accent);font-weight:700}
 .alert{background:#FBEDE6;border:1px solid #EBC3B1;color:#7A2E12;border-radius:var(--r);padding:12px 14px;font-size:14.5px}
+.back{align-self:flex-start;background:none;border:0;padding:6px 0;font:inherit;font-size:15px;font-weight:700;color:var(--accent);cursor:pointer}
+.mine{background:#EEF2E1;border:1px solid #CBD7AE;border-radius:var(--r);padding:12px 14px;font-size:14.5px;line-height:1.55}
+.mine b{color:var(--forest-2)}
+#step1,#step2{display:flex;flex-direction:column;gap:14px}
+#step1[hidden],#step2[hidden]{display:none!important}
 .foot{padding-block:18px 26px;text-align:center;font-size:13px;color:var(--muted)}
 </style>
 </head>
@@ -90,13 +95,54 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--forest-2);outline-
 <div class="alert" id="done-before" hidden>이 기기에서 이미 응답하셨습니다. 감사합니다. 다른 분의 응답이라면 아래 설문을 그대로 작성해 주세요.</div>
 
 <form id="f" novalidate>
-<p class="note" style="text-align:left">10번 자유 의견을 빼고 모두 선택해 주세요.</p>
-<p class="part">Ⅰ. 기본 정보</p>
+<section id="step1">
+<p class="part">먼저, 참여하신 순서를 골라 주세요</p>
+<p class="note" style="text-align:left">고르신 순서에 맞는 문항만 나옵니다.</p>
+
+<fieldset data-q="s1">
+  <legend><span class="n">①</span><b>첫째 마당</b>(10:00 · 1층 대강당)에 참여하셨나요?</legend>
+  <p class="hint">개막식 · 주제별 발제 · 종합토론</p>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="s1" value="참여"><span class="dot"></span><span>참여했습니다</span></label>
+    <label class="opt"><input type="radio" name="s1" value="참여 안 함"><span class="dot"></span><span>참여하지 않았습니다</span></label>
+  </div>
+</fieldset>
+
+<fieldset data-q="s2">
+  <legend><span class="n">②</span><b>둘째 마당</b>(13:10)에서 참여하신 세션은?</legend>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="s2" value="학생 체험 발표"><span class="dot"></span><span><b>(학생) 역사·평화·통일교육 체험 사례 발표</b><small>「역사의 현장에서 배우고, 평화·통일의 미래를 꿈꾸다」</small></span></label>
+    <label class="opt"><input type="radio" name="s2" value="역사 수업 사례 나눔"><span class="dot"></span><span><b>(역사교육) 역사 수업 사례 나눔</b><small>「수업으로 잇는 역사, 실천으로 여는 평화」</small></span></label>
+    <label class="opt"><input type="radio" name="s2" value="평화·통일 수업 사례 나눔"><span class="dot"></span><span><b>(평화·통일교육) 평화·통일 수업 사례 나눔</b><small>「교실에서 배우는 평화, 함께 그리는 통일」</small></span></label>
+    <label class="opt"><input type="radio" name="s2" value="참여 안 함"><span class="dot"></span><span>둘째 마당에는 참여하지 않았습니다</span></label>
+  </div>
+</fieldset>
+
+<fieldset data-q="s3">
+  <legend><span class="n">③</span><b>셋째 마당</b>(14:30)에서 참여하신 세션은?</legend>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="s3" value="교육지원청 성과 공유"><span class="dot"></span><span><b>(역사교육1) 역사·평화·통일교육 지원 사례 나눔</b><small>「교육지원청별 역사교육 활성화 지원사업 운영 성과 공유」</small></span></label>
+    <label class="opt"><input type="radio" name="s3" value="역사교육자료센터 활용 수업방안"><span class="dot"></span><span><b>(역사교육2) 역사교육자료센터 활용 수업방안</b><small>「아카이브에서 찾고, 메타버스로 체험하는 역사 수업」</small></span></label>
+    <label class="opt"><input type="radio" name="s3" value="롤게임 통일 토론"><span class="dot"></span><span><b>(평화·통일교육) 참여형 역사·평화·통일교육 체험</b><small>「롤게임 통일 토론」</small></span></label>
+    <label class="opt"><input type="radio" name="s3" value="자료 전시 관람"><span class="dot"></span><span><b>(평화·통일교육) 평화·통일교육의 발자취와 체험 자료 전시 관람</b></span></label>
+    <label class="opt"><input type="radio" name="s3" value="참여 안 함"><span class="dot"></span><span>셋째 마당에는 참여하지 않았습니다</span></label>
+  </div>
+</fieldset>
+
+<div class="submit">
+  <p class="alert" id="err1" hidden></p>
+  <button class="btn" id="next" type="button">다음</button>
+</div>
+</section>
+
+<section id="step2" hidden>
+<button class="back" id="back" type="button">‹ 참여 순서 다시 고르기</button>
+<p class="mine" id="mine"></p>
 
 <fieldset data-q="position">
-  <legend><span class="n">1.</span>귀하의 직위를 선택해 주세요.</legend>
+  <legend><span class="n" data-n></span>귀하의 직위를 선택해 주세요.</legend>
   <div class="opts">
-    <label class="opt"><input type="radio" name="position" value="교장/교감" required><span class="dot"></span><span>교장/교감</span></label>
+    <label class="opt"><input type="radio" name="position" value="교장/교감"><span class="dot"></span><span>교장/교감</span></label>
     <label class="opt"><input type="radio" name="position" value="교사"><span class="dot"></span><span>교사</span></label>
     <label class="opt"><input type="radio" name="position" value="수석교사"><span class="dot"></span><span>수석교사</span></label>
     <label class="opt"><input type="radio" name="position" value="교육전문직원"><span class="dot"></span><span>교육전문직원</span></label>
@@ -106,30 +152,10 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--forest-2);outline-
   <input type="text" class="etc" name="position_etc" placeholder="기타 직위를 적어 주세요" maxlength="40" hidden aria-label="기타 직위">
 </fieldset>
 
-<fieldset data-q="s2">
-  <legend><span class="n">2.</span>참여하신 <b>둘째 마당</b>(13:10) 세션을 선택해 주세요.</legend>
-  <div class="opts">
-    <label class="opt"><input type="radio" name="s2" value="학생 체험 발표" required><span class="dot"></span><span><b>(학생) 역사·평화·통일교육 체험 사례 발표</b><small>「역사의 현장에서 배우고, 평화·통일의 미래를 꿈꾸다」</small></span></label>
-    <label class="opt"><input type="radio" name="s2" value="역사 수업 사례 나눔"><span class="dot"></span><span><b>(역사교육) 역사 수업 사례 나눔</b><small>「수업으로 잇는 역사, 실천으로 여는 평화」</small></span></label>
-    <label class="opt"><input type="radio" name="s2" value="평화·통일 수업 사례 나눔"><span class="dot"></span><span><b>(평화·통일교육) 평화·통일 수업 사례 나눔</b><small>「교실에서 배우는 평화, 함께 그리는 통일」</small></span></label>
-  </div>
-</fieldset>
-
-<fieldset data-q="s3">
-  <legend><span class="n">3.</span>참여하신 <b>셋째 마당</b>(14:30) 세션을 선택해 주세요.</legend>
-  <div class="opts">
-    <label class="opt"><input type="radio" name="s3" value="교육지원청 성과 공유" required><span class="dot"></span><span><b>(역사교육1) 역사·평화·통일교육 지원 사례 나눔</b><small>「교육지원청별 역사교육 활성화 지원사업 운영 성과 공유」</small></span></label>
-    <label class="opt"><input type="radio" name="s3" value="역사교육자료센터 활용 수업방안"><span class="dot"></span><span><b>(역사교육2) 역사교육자료센터 활용 수업방안</b><small>「아카이브에서 찾고, 메타버스로 체험하는 역사 수업」</small></span></label>
-    <label class="opt"><input type="radio" name="s3" value="롤게임 통일 토론"><span class="dot"></span><span><b>(평화·통일교육) 참여형 역사·평화·통일교육 체험</b><small>「롤게임 통일 토론」</small></span></label>
-    <label class="opt"><input type="radio" name="s3" value="자료 전시 관람"><span class="dot"></span><span><b>(평화·통일교육) 평화·통일교육의 발자취와 체험 자료 전시 관람</b></span></label>
-  </div>
-</fieldset>
-
-<p class="part">Ⅱ. 설문 문항</p>
 <div id="scales"></div>
 
 <fieldset data-q="comment">
-  <legend><span class="n">10.</span>운영 전반(좋았던 점, 건의사항 등)에 관한 의견을 자유롭게 써 주세요.</legend>
+  <legend><span class="n" data-n></span>운영 전반(좋았던 점, 건의사항 등)에 관한 의견을 자유롭게 써 주세요.</legend>
   <p class="hint">선택 사항입니다.</p>
   <textarea name="comment" maxlength="2000" aria-label="자유 의견"></textarea>
 </fieldset>
@@ -141,6 +167,7 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--forest-2);outline-
   <button class="btn" id="go" type="submit">설문 제출하기</button>
   <p class="note">응답은 이름 없이 통계로만 쓰입니다.</p>
 </div>
+</section>
 </form>
 
 <section class="msg" id="thanks" hidden tabindex="-1">
@@ -156,53 +183,67 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--forest-2);outline-
 (function(){
   var AGREE=['매우 그렇다','그렇다','보통','그렇지 않다','매우 그렇지 않다'];
   var SAT=['매우 만족','만족','보통','다소 불만족','매우 불만족'];
-  var Q=[
-    ['q1','행사가 역사·평화·통일교육 역량 강화에 도움이 되었습니까?',AGREE],
-    ['q2','첫째 마당(특별공연, 주제별 발제와 종합토론 등) 내용에 만족하십니까?',SAT],
-    ['q3','둘째 마당(주제별 세션) 내용에 만족하십니까?',SAT],
-    ['q4','셋째 마당(주제별 세션) 내용에 만족하십니까?',SAT],
-    ['q5','포럼 운영(장소, 일정 및 진행)에 만족하십니까?',SAT],
-    ['q6','행사 전반에 대해 얼마나 만족하십니까?',SAT]
-  ];
-  var box=document.getElementById('scales'),h='';
-  Q.forEach(function(q,i){
-    h+='<fieldset data-q="'+q[0]+'"><legend><span class="n">'+(i+4)+'.</span>'+q[1]+'</legend><div class="scale">';
-    q[2].forEach(function(l,k){h+='<label class="opt"><input type="radio" name="'+q[0]+'" value="'+(5-k)+'"'+(k?'':' required')+'><span class="dot"></span><span>'+l+'</span></label>';});
-    h+='</div></fieldset>';
-  });
-  box.innerHTML=h;
-
+  var f=document.getElementById('f'), s1=document.getElementById('step1'), s2=document.getElementById('step2');
   var KEY='sen-forum2026-survey-done';
-  function getDone(){try{return localStorage.getItem(KEY)}catch(e){return null}}
-  if(getDone())document.getElementById('done-before').hidden=false;
-
-  var f=document.getElementById('f');
+  try{if(localStorage.getItem(KEY))document.getElementById('done-before').hidden=false}catch(e){}
   var etc=f.querySelector('[name=position_etc]');
+  function val(n){var c=f.querySelector('[name="'+n+'"]:checked');return c?c.value:null}
+  function clearBad(fs){if(fs&&fs.classList.contains('bad')){fs.classList.remove('bad');var m=fs.querySelector('.err');if(m)m.remove();}}
+  function mark(fs,msg){fs.classList.add('bad');var p=document.createElement('p');p.className='err';p.textContent=msg||'응답을 선택해 주세요.';fs.appendChild(p)}
+  function label(n){var c=f.querySelector('[name="'+n+'"]:checked');if(!c)return '';var b=c.closest('.opt').querySelector('b');return (b?b.textContent:c.value).replace(/^\([^)]*\)\s*/,'')}
   f.addEventListener('change',function(e){
     if(e.target.name==='position'){etc.hidden=e.target.value!=='기타';if(!etc.hidden)etc.focus();}
-    var fs=e.target.closest('fieldset');
-    if(fs&&fs.classList.contains('bad')){fs.classList.remove('bad');var m=fs.querySelector('.err');if(m)m.remove();}
+    clearBad(e.target.closest('fieldset'));
+    document.getElementById('err1').hidden=true;
   });
+  var active=[];
+  document.getElementById('next').addEventListener('click',function(){
+    var first=null;
+    f.querySelectorAll('#step1 .err').forEach(function(x){x.remove()});
+    ['s1','s2','s3'].forEach(function(n){
+      if(!val(n)){var fs=f.querySelector('fieldset[data-q="'+n+'"]');mark(fs);if(!first)first=fs;}
+    });
+    if(first){first.scrollIntoView({behavior:'smooth',block:'start'});return;}
+    var a1=val('s1')==='참여',a2=val('s2')!=='참여 안 함',a3=val('s3')!=='참여 안 함';
+    if(!a1&&!a2&&!a3){var e1=document.getElementById('err1');e1.textContent='적어도 한 순서에는 참여하셨을 거예요. 참여하신 순서를 골라 주세요.';e1.hidden=false;return;}
+    var Q=[['q1','이번 포럼이 역사·평화·통일교육 역량 강화에 도움이 되었습니까?',AGREE]];
+    if(a1)Q.push(['q2','<b>첫째 마당</b>(특별공연, 주제별 발제와 종합토론 등) 내용에 만족하십니까?',SAT]);
+    if(a2)Q.push(['q3','<b>둘째 마당</b> 「'+label('s2')+'」 내용에 만족하십니까?',SAT]);
+    if(a3)Q.push(['q4','<b>셋째 마당</b> 「'+label('s3')+'」 내용에 만족하십니까?',SAT]);
+    Q.push(['q5','포럼 운영(장소, 일정 및 진행)에 만족하십니까?',SAT]);
+    Q.push(['q6','행사 전반에 대해 얼마나 만족하십니까?',SAT]);
+    var keep={};active.forEach(function(n){keep[n]=val(n)});
+    var h='';
+    Q.forEach(function(q){
+      h+='<fieldset data-q="'+q[0]+'"><legend><span class="n" data-n></span>'+q[1]+'</legend><div class="scale">';
+      q[2].forEach(function(l,k){var v=String(5-k);h+='<label class="opt"><input type="radio" name="'+q[0]+'" value="'+v+'"'+(keep[q[0]]===v?' checked':'')+'><span class="dot"></span><span>'+l+'</span></label>';});
+      h+='</div></fieldset>';
+    });
+    document.getElementById('scales').innerHTML=h;
+    active=['position'].concat(Q.map(function(q){return q[0]}));
+    var i=0;s2.querySelectorAll('[data-n]').forEach(function(x){x.textContent=(++i)+'.'});
+    var parts=[];
+    parts.push('첫째 마당 '+(a1?'<b>참여</b>':'불참'));
+    parts.push('둘째 마당 '+(a2?'<b>'+label('s2')+'</b>':'불참'));
+    parts.push('셋째 마당 '+(a3?'<b>'+label('s3')+'</b>':'불참'));
+    document.getElementById('mine').innerHTML=parts.join('<br>');
+    s1.hidden=true;s2.hidden=false;window.scrollTo(0,0);
+  });
+  document.getElementById('back').addEventListener('click',function(){s2.hidden=true;s1.hidden=false;window.scrollTo(0,0);});
 
-  var REQ=['position','s2','s3','q1','q2','q3','q4','q5','q6'];
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var first=null,data={};
-    f.querySelectorAll('.err').forEach(function(x){x.remove()});
-    f.querySelectorAll('fieldset.bad').forEach(function(x){x.classList.remove('bad')});
-    REQ.forEach(function(n){
-      var c=f.querySelector('[name="'+n+'"]:checked');
-      if(c){data[n]=c.value;return;}
-      var fs=f.querySelector('fieldset[data-q="'+n+'"]');
-      fs.classList.add('bad');
-      var p=document.createElement('p');p.className='err';p.textContent='응답을 선택해 주세요.';fs.appendChild(p);
-      if(!first)first=fs;
+    var first=null,data={s1:val('s1'),s2:val('s2'),s3:val('s3')};
+    s2.querySelectorAll('.err').forEach(function(x){x.remove()});
+    s2.querySelectorAll('fieldset.bad').forEach(function(x){x.classList.remove('bad')});
+    active.forEach(function(n){
+      var v=val(n);if(v){data[n]=v;return;}
+      var fs=f.querySelector('fieldset[data-q="'+n+'"]');mark(fs);if(!first)first=fs;
     });
     if(data.position==='기타')data.position_etc=etc.value.trim();
-    data.comment=f.comment.value.trim();
-    data.website=f.website.value;
+    data.comment=f.comment.value.trim();data.website=f.website.value;
     var ferr=document.getElementById('ferr');ferr.hidden=true;
-    if(first){first.scrollIntoView({behavior:'smooth',block:'start'});var r=first.querySelector('input');if(r)r.focus({preventScroll:true});return;}
+    if(first){first.scrollIntoView({behavior:'smooth',block:'start'});return;}
     var b=document.getElementById('go');b.disabled=true;b.textContent='보내는 중…';
     fetch('/api/survey',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
       .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
