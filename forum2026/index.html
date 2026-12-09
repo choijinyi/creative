@@ -335,6 +335,24 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .bld .ground{stroke:var(--fb-ink);stroke-width:2;stroke-dasharray:8 5}
 .bld .gl{font-size:12px;fill:var(--fb-ink);font-weight:700}
 .bld .here circle{fill:var(--dot)} .bld .here text{fill:#fff;font-size:11px}
+.bld2{list-style:none;margin:0;padding:10px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;gap:6px}
+.bld2 li{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:12px;padding:12px 14px;border-radius:4px}
+.bld2 .fn{font-family:var(--display);font-weight:700;font-size:21px;text-align:center;line-height:1.1;white-space:nowrap}
+.bld2 .bb .fn{font-size:16px}
+.bld2 b{display:block;font-size:var(--fs-m);font-weight:700;line-height:1.4}
+.bld2 small{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:var(--fs-s);font-weight:700;color:var(--muted)}
+.bld2 .ar{display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:22px;border-radius:50%;font-style:normal;font-size:13px;color:#fff}
+.bld2 .ar.up{background:var(--forest-2)} .bld2 .ar.dn{background:var(--fb-ink)} .bld2 .ar.here{background:var(--dot)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bld2 .ar.up,:root:not([data-theme="light"]) .bld2 .ar.dn{background:var(--f3-ink);color:#1F2A21}}
+:root[data-theme="dark"] .bld2 .ar.up,:root[data-theme="dark"] .bld2 .ar.dn{background:var(--f3-ink);color:#1F2A21}
+.bld2 .b3{background:var(--f3);color:var(--f3-ink)} .bld2 .b1{background:var(--f1);color:var(--f1-ink)} .bld2 .bb{background:var(--fb);color:var(--fb-ink)}
+.bld2 .b3 small,.bld2 .b1 small,.bld2 .bb small{color:inherit;opacity:.85}
+.bld2 .b2{border:1.5px dashed var(--line);padding-block:8px}
+.bld2 .b2 .fn{font-size:17px;color:var(--muted)} .bld2 .pass{font-size:var(--fs-s);color:var(--muted)}
+.tips{list-style:none;margin:12px 0 0;padding:4px 14px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--forest-2);border-radius:0 var(--r) var(--r) 0}
+.tips li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;font-size:var(--fs-s);line-height:1.55}
+.tips li+li{border-top:1px solid var(--line-2)}
+.tips i{display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--sprout);color:#1F2A21;font-style:normal;font-size:12px;font-weight:800}
 .bl-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:var(--fs-s);padding:8px 6px 2px}
 .bl-leg b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;margin-right:5px;color:#fff;font-size:14px}
 .st-up{background:var(--forest-2)} .st-dn{background:var(--fb-ink)} .here-k{background:var(--dot)}
@@ -635,16 +653,17 @@ body.go .theme .qt{opacity:1}
   <p class="lead-big">가실 곳을 누르면<br><b>가는 순서</b>를 그림으로 알려 드립니다.</p>
   <nav class="dests" aria-label="목적지 고르기"><a class="dest" href="#r-conf"><span class="fl-tag fl-3">3층</span><b>컨퍼런스룸</b><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><a class="dest" href="#r-edu23"><span class="fl-tag fl-3">3층</span><b>교육실 2·3</b><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><a class="dest" href="#r-edu1"><span class="fl-tag fl-3">3층</span><b>교육실 1(PC실)</b><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><a class="dest" href="#r-hall"><span class="fl-tag fl-1">1층</span><b>대강당</b><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><a class="dest" href="#r-cafe"><span class="fl-tag fl-b">지하1층</span><b>카페테리아</b><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><a class="dest" href="#r-b1d03"><span class="fl-tag fl-b">지하1층</span><b>회의실 B1D-03</b><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><a class="dest" href="#r-lounge"><span class="fl-tag fl-b">지하1층</span><b>라운지(전시)</b><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></nav>
   <h2 class="sec">건물 한눈에 보기</h2>
-  <figure class="bld" style="margin:0"><svg viewBox="0 0 340 274" aria-hidden="true">
- <path class="roof" d="M20 30 L170 6 L320 30"/>
- <g><rect class="fl k3" x="20" y="34" width="300" height="58" rx="3"/><text class="fn" x="57" y="70" text-anchor="middle">3층</text><text class="pl" x="96" y="60">컨퍼런스룸</text><text class="pl" x="96" y="80">교육실 1 · 2 · 3</text></g>
- <g><rect class="fl k2" x="20" y="98" width="300" height="40" rx="3"/><text class="fn sm2" x="57" y="124" text-anchor="middle">2층</text><text class="ps" x="96" y="123">지나가는 층 (에스컬레이터 갈아타기)</text></g>
- <g><rect class="fl k1" x="20" y="144" width="300" height="58" rx="3"/><text class="fn" x="57" y="180" text-anchor="middle">1층</text><text class="pl" x="96" y="170">로비 (입구 · 등록)</text><text class="pl" x="96" y="190">대강당</text>
-  <g class="here"><circle cx="300" cy="160" r="9"/><text x="300" y="164" text-anchor="middle">★</text></g></g>
- <g><rect class="fl kb" x="20" y="208" width="300" height="58" rx="3"/><text class="fn" x="57" y="242" text-anchor="middle" style="font-size:16px">지하1층</text><text class="pl" x="96" y="234">카페테리아 · 라운지(전시)</text><text class="pl" x="96" y="254">회의실 B1D-03</text></g>
-</svg>
-<figcaption class="bl-leg"><span><b class="st-up">↑</b> 3층: 에스컬레이터 두 번</span><span><b class="st-dn">↓</b> 지하1층: 로비 계단</span><span><b class="here-k">★</b> 처음 들어오는 곳</span></figcaption></figure>
-  <p class="notice">지하2층 주차장에서 엘리베이터를 타면 <b>1층 로비</b>로 올라옵니다. 엘리베이터는 <b>3층까지 가지 않으니</b>, 3층은 1층에서 <b>에스컬레이터</b>로 올라가 주세요. 길을 잃으시면 <b>초록색 안내 배너</b>나 <b>운영요원</b>에게 물어보세요.</p>
+  <ol class="bld2" aria-label="층별 안내">
+    <li class="b3"><span class="fn">3층</span><div><b>컨퍼런스룸<br>교육실 1 · 2 · 3</b><small><i class="ar up" aria-hidden="true">↑</i>1층에서 에스컬레이터 두 번</small></div></li>
+    <li class="b2"><span class="fn">2층</span><div><span class="pass">지나가는 층 (에스컬레이터 갈아타기)</span></div></li>
+    <li class="b1"><span class="fn">1층</span><div><b>로비 (입구 · 등록)<br>대강당</b><small><i class="ar here" aria-hidden="true">★</i>처음 들어오는 곳</small></div></li>
+    <li class="bb"><span class="fn">지하1층</span><div><b>카페테리아 · 라운지(전시)<br>회의실 B1D-03</b><small><i class="ar dn" aria-hidden="true">↓</i>1층 로비 계단으로 내려가기</small></div></li>
+  </ol>
+  <ul class="tips">
+    <li><i aria-hidden="true">🅿</i><span>지하2층 주차장 엘리베이터는 <b>1층 로비</b>까지만 갑니다.</span></li>
+    <li><i aria-hidden="true">↑</i><span>3층은 1층에서 <b>에스컬레이터</b>로 올라가 주세요.</span></li>
+    <li><i aria-hidden="true">?</i><span>길을 잃으시면 <b>초록색 안내 배너</b>나 <b>운영요원</b>에게 물어보세요.</span></li>
+  </ul>
 </main>
 </div>
 <div class="view" lang="ko" data-view="r-hall" data-title="대강당 가는 길">
