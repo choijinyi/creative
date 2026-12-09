@@ -45,8 +45,13 @@ main{max-width:760px;margin:0 auto;padding:14px max(10px,env(safe-area-inset-lef
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .err .open{color:#1F2A21}}
 .hint{font-size:14px;color:var(--muted);text-align:center;margin:2px 0 12px;line-height:1.5}
 .pg{position:relative;background:#fff;margin:0 auto 14px;box-shadow:0 1px 4px rgba(0,0,0,.18);border-radius:2px;overflow:hidden}
+.pg.wait{background:var(--paper)}
+.pg .ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--muted)}
+.pg img{position:relative;z-index:1;display:block;width:100%;height:100%}
+.pg .retry{position:absolute;inset:auto 0 0 0;margin:auto;top:0;bottom:0;left:50%;transform:translateX(-50%);height:48px;width:max-content;padding:0 20px;border-radius:999px;border:0;background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700;z-index:2;cursor:pointer}
+.pg.bad .ld{display:none}
 .pg canvas{display:block;width:100%;height:100%}
-.pg .no{position:absolute;right:8px;bottom:8px;font-size:12px;font-weight:700;color:#fff;background:rgba(31,42,33,.6);padding:2px 8px;border-radius:999px}
+.pg .no{position:absolute;z-index:2;right:8px;bottom:8px;font-size:12px;font-weight:700;color:#fff;background:rgba(31,42,33,.6);padding:2px 8px;border-radius:999px}
 .pgnum{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;background:rgba(31,42,33,.88);color:#fff;font-size:15px;font-weight:700;padding:8px 16px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none;transition:opacity .3s}
 .end{text-align:center;padding:8px 0 4px}
 .end .back2{border:1px solid var(--line);background:var(--paper);color:var(--ink);height:52px;padding:0 22px;font-size:16px}
@@ -79,8 +84,8 @@ main{max-width:760px;margin:0 auto;padding:14px max(10px,env(safe-area-inset-lef
 </main>
 <div class="pgnum" id="pgnum" hidden></div>
 
-<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 <script>
+
 (function(){
   var CDN='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/';
   var q=new URLSearchParams(location.search);
@@ -104,62 +109,131 @@ main{max-width:760px;margin:0 auto;padding:14px max(10px,env(safe-area-inset-lef
   $('back').addEventListener('click',goBack); $('back2').addEventListener('click',goBack);
 
   function fail(){ $('load').hidden=true; $('err').hidden=false; }
-  if(!f || !window.pdfjsLib){ fail(); return; }
+  if(!f){ fail(); return; }
 
-  pdfjsLib.GlobalWorkerOptions.workerSrc=CDN+'build/pdf.worker.min.js';
-  var task=pdfjsLib.getDocument({url:f, cMapUrl:CDN+'cmaps/', cMapPacked:true, standardFontDataUrl:CDN+'standard_fonts/', disableAutoFetch:true});
-  task.onProgress=function(p){
-    if(p && p.total){ var v=Math.max(3,Math.min(99,Math.round(p.loaded/p.total*100))); $('bar').style.width=v+'%'; $('pct').textContent=v+'%'; }
-  };
-  var timer=setTimeout(function(){ var p=$('load').querySelector('p'); if(p) p.textContent='와이파이가 느리면 조금 더 걸릴 수 있습니다.'; },6000);
-
-  task.promise.then(function(pdf){
-    clearTimeout(timer);
-    var N=pdf.numPages, box=$('pages'), slots=[], DPR=Math.min(window.devicePixelRatio||1,2);
-    return pdf.getPage(1).then(function(p1){
-      var v1=p1.getViewport({scale:1}), ratio=v1.height/v1.width;
-      for(var i=1;i<=N;i++){
-        var d=document.createElement('div'); d.className='pg'; d.dataset.n=i;
-        d.style.aspectRatio=v1.width+' / '+v1.height; d.setAttribute('role','img'); d.setAttribute('aria-label',i+'쪽');
-        d.innerHTML='<span class="no" aria-hidden="true">'+i+' / '+N+'</span>';
-        box.appendChild(d); slots.push({el:d, state:0, ratio:ratio});
-      }
-      var busy=0, queue=[];
-      function draw(s){
-        if(s.state) return; s.state=1;
-        var n=+s.el.dataset.n;
-        pdf.getPage(n).then(function(page){
-          var vp0=page.getViewport({scale:1});
-          s.el.style.aspectRatio=vp0.width+' / '+vp0.height;
-          var w=s.el.clientWidth||360, scale=w*DPR/vp0.width, vp=page.getViewport({scale:scale});
-          var c=document.createElement('canvas'); c.width=Math.floor(vp.width); c.height=Math.floor(vp.height);
-          return page.render({canvasContext:c.getContext('2d'), viewport:vp}).promise.then(function(){
-            if(s.state!==1){ return; }
-            s.el.insertBefore(c,s.el.firstChild); s.state=2; s.canvas=c;
-            if(n===1){ $('load').hidden=true; $('hint').hidden=false; $('end').hidden=false; }
-          });
-        }).catch(function(){ s.state=0; if(n===1) fail(); });
-      }
-      function drop(s){ if(s.state===2 && s.canvas){ s.canvas.width=0; s.canvas.height=0; s.canvas.remove(); s.canvas=null; } s.state=0; }
-      var io=new IntersectionObserver(function(es){
-        es.forEach(function(e){ var s=slots[+e.target.dataset.n-1]; if(e.isIntersecting) draw(s); });
-      },{rootMargin:'150% 0px'});
-      var far=new IntersectionObserver(function(es){
-        es.forEach(function(e){ var s=slots[+e.target.dataset.n-1]; if(!e.isIntersecting) drop(s); });
-      },{rootMargin:'600% 0px'});
-      slots.forEach(function(s){ io.observe(s.el); far.observe(s.el); });
-      draw(slots[0]);
-      // 지금 보고 있는 쪽 표시
-      var pn=$('pgnum'), hideT;
-      function upd(){
-        var mid=window.innerHeight/2, cur=1;
-        for(var i=0;i<slots.length;i++){ var r=slots[i].el.getBoundingClientRect(); if(r.top<=mid){cur=i+1;} else break; }
-        pn.textContent=cur+' / '+N+'쪽'; pn.hidden=false; pn.style.opacity=1;
-        clearTimeout(hideT); hideT=setTimeout(function(){ pn.style.opacity=0; },1500);
-      }
-      window.addEventListener('scroll',upd,{passive:true});
+  /* ── 1) 미리 만든 쪽 그림으로 보기(기본) ── */
+  function imageMode(m){
+    var N=m.p.length, box=$('pages'), base='/docs/pg/'+m.k+'/';
+    $('load').querySelector('.track').hidden=true; $('pct').hidden=true;
+    var slots=[];
+    m.p.forEach(function(wh,i){
+      var d=document.createElement('div'); d.className='pg wait'; d.dataset.n=i+1;
+      d.style.aspectRatio=wh[0]+' / '+wh[1]; d.setAttribute('role','img'); d.setAttribute('aria-label',(i+1)+'쪽');
+      d.innerHTML='<span class="ld" aria-hidden="true">'+(i+1)+'쪽 불러오는 중…</span><span class="no" aria-hidden="true">'+(i+1)+' / '+N+'</span>';
+      box.appendChild(d); slots.push({el:d,state:0,tries:0});
     });
-  }).catch(function(){ clearTimeout(timer); fail(); });
+    function src(n,bust){ return base+('00'+n).slice(-3)+'.webp'+(bust?'?r='+bust:''); }
+    function load(s){
+      if(s.state) return; s.state=1;
+      var n=+s.el.dataset.n, im=new Image(); im.alt=''; im.decoding='async';
+      im.onload=function(){
+        s.state=2; s.el.classList.remove('wait','bad'); var r=s.el.querySelector('.retry'); if(r) r.remove();
+        s.el.insertBefore(im,s.el.firstChild);
+        if(n===1){ $('load').hidden=true; $('hint').hidden=false; $('end').hidden=false; }
+      };
+      im.onerror=function(){
+        s.state=0; s.tries++;
+        if(s.tries<2){ setTimeout(function(){ load(s); },1500); return; }
+        s.el.classList.add('bad');
+        if(!s.el.querySelector('.retry')){
+          var b=document.createElement('button'); b.type='button'; b.className='retry'; b.textContent=n+'쪽 다시 불러오기';
+          b.onclick=function(){ s.tries=0; b.remove(); s.el.classList.remove('bad'); load(s); };
+          s.el.appendChild(b);
+        }
+        if(n===1){ $('load').hidden=true; $('end').hidden=false; }
+      };
+      im.src=src(n,s.tries?Date.now():0);
+    }
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting) load(slots[+e.target.dataset.n-1]); });
+    },{rootMargin:'200% 0px'});
+    slots.forEach(function(s){ io.observe(s.el); });
+    load(slots[0]); if(slots[1]) load(slots[1]);
+    pageNum(slots.map(function(s){return s.el;}),N);
+  }
+
+  /* 지금 보고 있는 쪽 표시 */
+  function pageNum(els,N){
+    var pn=$('pgnum'), hideT;
+    window.addEventListener('scroll',function(){
+      var mid=window.innerHeight/2, cur=1;
+      for(var i=0;i<els.length;i++){ var r=els[i].getBoundingClientRect(); if(r.top<=mid){cur=i+1;} else break; }
+      pn.textContent=cur+' / '+N+'쪽'; pn.hidden=false; pn.style.opacity=1;
+      clearTimeout(hideT); hideT=setTimeout(function(){ pn.style.opacity=0; },1500);
+    },{passive:true});
+  }
+
+  /* ── 2) 그림이 없으면 PDF를 화면에서 직접 그리기(예비) ── */
+  function pdfMode(){
+    var sc=document.createElement('script'); sc.src=CDN+'build/pdf.min.js';
+    sc.onload=runPdf; sc.onerror=fail; document.head.appendChild(sc);
+  }
+  function runPdf(){
+    if(!window.pdfjsLib){ fail(); return; }
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc=CDN+'build/pdf.worker.min.js';
+    var task=pdfjsLib.getDocument({url:f, cMapUrl:CDN+'cmaps/', cMapPacked:true, standardFontDataUrl:CDN+'standard_fonts/', disableAutoFetch:true});
+    task.onProgress=function(p){
+      if(p && p.total){ var v=Math.max(3,Math.min(99,Math.round(p.loaded/p.total*100))); $('bar').style.width=v+'%'; $('pct').textContent=v+'%'; }
+    };
+    var timer=setTimeout(function(){ var p=$('load').querySelector('p'); if(p) p.textContent='와이파이가 느리면 조금 더 걸릴 수 있습니다.'; },6000);
+
+    task.promise.then(function(pdf){
+      clearTimeout(timer);
+      var N=pdf.numPages, box=$('pages'), slots=[], DPR=Math.min(window.devicePixelRatio||1,2);
+      return pdf.getPage(1).then(function(p1){
+        var v1=p1.getViewport({scale:1}), ratio=v1.height/v1.width;
+        for(var i=1;i<=N;i++){
+          var d=document.createElement('div'); d.className='pg'; d.dataset.n=i;
+          d.style.aspectRatio=v1.width+' / '+v1.height; d.setAttribute('role','img'); d.setAttribute('aria-label',i+'쪽');
+          d.innerHTML='<span class="no" aria-hidden="true">'+i+' / '+N+'</span>';
+          box.appendChild(d); slots.push({el:d, state:0, ratio:ratio});
+        }
+        var busy=0, queue=[];
+        function draw(s){
+          if(s.state) return; s.state=1;
+          var n=+s.el.dataset.n;
+          pdf.getPage(n).then(function(page){
+            var vp0=page.getViewport({scale:1});
+            s.el.style.aspectRatio=vp0.width+' / '+vp0.height;
+            var w=s.el.clientWidth||360, scale=w*DPR/vp0.width, vp=page.getViewport({scale:scale});
+            var c=document.createElement('canvas'); c.width=Math.floor(vp.width); c.height=Math.floor(vp.height);
+            return page.render({canvasContext:c.getContext('2d'), viewport:vp}).promise.then(function(){
+              if(s.state!==1){ return; }
+              s.el.insertBefore(c,s.el.firstChild); s.state=2; s.canvas=c;
+              if(n===1){ $('load').hidden=true; $('hint').hidden=false; $('end').hidden=false; }
+            });
+          }).catch(function(){ s.state=0; if(n===1) fail(); });
+        }
+        function drop(s){ if(s.state===2 && s.canvas){ s.canvas.width=0; s.canvas.height=0; s.canvas.remove(); s.canvas=null; } s.state=0; }
+        var io=new IntersectionObserver(function(es){
+          es.forEach(function(e){ var s=slots[+e.target.dataset.n-1]; if(e.isIntersecting) draw(s); });
+        },{rootMargin:'150% 0px'});
+        var far=new IntersectionObserver(function(es){
+          es.forEach(function(e){ var s=slots[+e.target.dataset.n-1]; if(!e.isIntersecting) drop(s); });
+        },{rootMargin:'600% 0px'});
+        slots.forEach(function(s){ io.observe(s.el); far.observe(s.el); });
+        draw(slots[0]);
+        // 지금 보고 있는 쪽 표시
+        var pn=$('pgnum'), hideT;
+        function upd(){
+          var mid=window.innerHeight/2, cur=1;
+          for(var i=0;i<slots.length;i++){ var r=slots[i].el.getBoundingClientRect(); if(r.top<=mid){cur=i+1;} else break; }
+          pn.textContent=cur+' / '+N+'쪽'; pn.hidden=false; pn.style.opacity=1;
+          clearTimeout(hideT); hideT=setTimeout(function(){ pn.style.opacity=0; },1500);
+        }
+        window.addEventListener('scroll',upd,{passive:true});
+      });
+    }).catch(function(){ clearTimeout(timer); fail(); });
+
+  }
+
+  var done=false, to=setTimeout(function(){ if(!done){ done=true; pdfMode(); } },8000);
+  fetch('/docs/pg/manifest.json',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }).then(function(man){
+    if(done) return; done=true; clearTimeout(to);
+    var m=man && man[f];
+    if(m && m.p && m.p.length) imageMode(m); else pdfMode();
+  }).catch(function(){ if(done) return; done=true; clearTimeout(to); pdfMode(); });
 })();
 </script>
 </body>

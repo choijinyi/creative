@@ -1,3 +1,7 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "headers": [
+    { "source": "/docs/pg/manifest.json", "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }] },
+    { "source": "/docs/pg/(.*).webp", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }
+  ]
 }
