@@ -135,6 +135,9 @@ svg{display:block}
 .tile{display:flex;flex-direction:column;gap:10px;min-height:96px;padding:14px;border-radius:var(--r);text-decoration:none;background:var(--paper);border:1px solid var(--line)}
 .tile svg.ic{width:24px;height:24px;color:var(--accent)}
 .tile b{font-size:var(--fs-m);font-weight:700;line-height:1.3}
+.tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;min-height:64px}
+.tile.wide div{flex:1;display:flex;flex-direction:column;gap:2px}
+.tile.wide span{margin-top:0}
 .tile span{font-size:var(--fs-xs);color:var(--muted);line-height:1.4;margin-top:-6px}
 
 /* top bar */
@@ -404,6 +407,7 @@ body.go .theme .qt{opacity:1}
 <symbol id="i-map" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M12 3 3 7.5l9 4.5 9-4.5z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></g></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></g></symbol>
 <symbol id="i-wifi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.8 16a5 5 0 0 1 6.4 0"/><circle cx="12" cy="19" r=".6" fill="currentColor"/></g></symbol>
+<symbol id="i-survey" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4h6v3H9z"/><path d="M15 5.5h3V21H6V5.5h3"/><path d="m9 13.5 2 2 4-4.5"/></g></symbol>
 </defs></svg>
 
 <!-- ───────── 처음 ───────── -->
@@ -435,6 +439,7 @@ body.go .theme .qt{opacity:1}
     <a class="tile" href="#floors"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg><b>길 찾기</b><span>가실 곳을 누르면 그림으로 안내</span></a>
     <a class="tile" href="#info"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><b>이용 안내</b><span>등록 · 다과 · 점심</span></a>
     <a class="tile" href="#info" data-anchor="wifi"><svg class="ic" aria-hidden="true"><use href="#i-wifi"/></svg><b>무료 와이파이</b><span>SEN_WiFi_Free</span></a>
+    <a class="tile wide" href="/survey"><svg class="ic" aria-hidden="true"><use href="#i-survey"/></svg><div><b>만족도 설문</b><span>참여를 마친 뒤 응답해 주세요 (약 2분)</span></div><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
   </nav>
 </main>
 </div>
@@ -465,7 +470,7 @@ body.go .theme .qt{opacity:1}
     <div class="it" data-s="11:40" data-e="12:10"><p class="tm">11:40~12:10</p>
       <article class="card"><h2>특별공연</h2>
         <dl class="ppl"><dt>공연 1</dt><dd>통일 합창 <span class="o">(종로구립소년소녀합창단)</span></dd>
-          <dt>공연 2</dt><dd>4·3 뮤지컬 <span class="o">(더 공감 교사뮤지컬연구회)</span></dd></dl></article></div>
+          <dt>공연 2</dt><dd>교사 뮤지컬 <span class="o">(더공감 교사뮤지컬연구회)</span></dd></dl></article></div>
     <div class="it" data-s="12:10" data-e="13:10"><p class="tm">12:10~13:10</p>
       <article class="card"><h2>점심</h2><a class="place" href="#r-cafe"><span class="fl-tag fl-b">지하1층</span><b>카페테리아</b><em>가는 길</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></article></div>
   </div>
@@ -682,8 +687,8 @@ body.go .theme .qt{opacity:1}
     {s:'11:40',e:'12:10',t:'첫째 마당 · 특별공연',w:'1층 대강당',a:[['#m1','첫째 마당 일정'],['#docs','발제문 받기','d-k1']]},
     {s:'12:10',e:'13:10',t:'점심',w:'지하1층 카페테리아',a:[['#r-cafe','카페테리아 가는 길'],['#docs','자료 받기','d-s21']]},
     {s:'13:10',e:'14:20',t:'둘째 마당',w:'명찰에 적힌 세션 장소',a:[['#m2','둘째 마당 세션 보기'],['#docs','발표 자료 받기','d-s21']]},
-    {s:'14:20',e:'14:30',t:'휴식 · 이동',w:'명찰에 적힌 셋째 마당 장소',brk:1,a:[['#m3','셋째 마당 세션 보기'],['#docs','발표 자료 받기','d-s31']]},
-    {s:'14:30',e:'15:40',t:'셋째 마당',w:'명찰에 적힌 세션 장소',a:[['#m3','셋째 마당 세션 보기'],['#docs','발표 자료 받기','d-s31']]}];
+    {s:'14:20',e:'14:30',t:'휴식 · 이동',w:'명찰에 적힌 셋째 마당 장소',brk:1,a:[['#m3','셋째 마당 세션 보기'],['#docs','발표 자료 받기','d-s31'],['/survey','만족도 설문']]},
+    {s:'14:30',e:'15:40',t:'셋째 마당',w:'명찰에 적힌 세션 장소',a:[['#m3','셋째 마당 세션 보기'],['#docs','발표 자료 받기','d-s31'],['/survey','만족도 설문']]}];
   function st(){
     var k=kst(), dd=Math.round((Date.UTC(EV.y,EV.m-1,EV.d)-Date.UTC(k.y,k.m-1,k.d))/864e5);
     if(dd>0) return {mode:'before',dd:dd,k:k};
@@ -712,7 +717,7 @@ body.go .theme .qt{opacity:1}
       html+=btns(p.a);
     } else {
       h.textContent='포럼을 마쳤습니다';
-      html='<p class="big">함께해 주셔서 감사합니다</p><p class="sub">오늘 나눈 배움이 교실로 이어지기를 바랍니다.</p>';
+      html='<p class="big">함께해 주셔서 감사합니다</p><p class="sub">오늘 나눈 배움이 교실로 이어지기를 바랍니다.<br>더 나은 포럼을 위해 만족도 설문에 참여해 주세요.<span style="white-space:nowrap"> (약 2분)</span></p>'+btns([['/survey','만족도 설문 참여하기'],['#docs','발표 자료 다시 보기','d-k1']]);
     }
     if(key!==lastKey){ b.innerHTML=html; lastKey=key; }
     // 일정 목록 · 타임라인
