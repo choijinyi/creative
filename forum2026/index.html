@@ -379,7 +379,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 :root[data-theme="dark"] .pic{color:var(--sprout)} :root[data-theme="dark"] .steps .no{background:var(--sprout);color:#1F2A21} :root[data-theme="dark"] .route.hl{border-color:var(--sprout);box-shadow:0 0 0 2px var(--sprout)} :root[data-theme="dark"] .st-up{background:var(--sprout);color:#1F2A21}
 /* 글씨 크게 */
 .big{--fs-xs:15px;--fs-s:16px;--fs-m:18px;--fs-l:21px;--fs-xl:24px;--fs-2xl:30px}
-.fontbtn{font:inherit;font-size:13px;font-weight:700;height:32px;line-height:30px;padding:0 13px;border-radius:999px;border:1px solid rgba(214,227,174,.5);background:transparent;color:var(--cream);cursor:pointer}
+.fontbtn{font:inherit;font-size:14px;font-weight:700;height:38px;line-height:36px;padding:0 13px;border-radius:999px;border:1px solid rgba(214,227,174,.5);background:transparent;color:var(--cream);cursor:pointer}
 .fontbtn[aria-pressed="true"]{background:var(--sprout);color:#1F2A21;border-color:var(--sprout)}
 
 /* 하단 바 — 하늘을 걷어낸 BI 풍경 + 지평선 노을, 흰 제목·CI를 땅 위에 */
@@ -817,7 +817,8 @@ body.go .theme .qt{opacity:1}
   }
 
   /* ── 라우팅(앱 안 히스토리 인덱스) ── */
-  try{ history.replaceState({idx:0},''); }catch(e){}
+  // 자료 보기 화면 등 다른 페이지에 갔다 돌아와도 앱 안 기록 위치를 이어서 씀
+  try{ var hs0=history.state; if(hs0 && typeof hs0.idx==='number'){ idx=hs0.idx; } else { history.replaceState({idx:0},''); } }catch(e){}
   function show(first){
     var h=(location.hash||'').slice(1); if(!views[h]) h='home';
     var hs=history.state;
