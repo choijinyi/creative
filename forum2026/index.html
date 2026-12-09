@@ -154,6 +154,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .seg a+a{border-left:0}
 .seg a:first-child{border-radius:var(--r) 0 0 var(--r)} .seg a:last-child{border-radius:0 var(--r) var(--r) 0}
 .seg a[aria-current="page"]{background:var(--forest-2);border-color:var(--forest-2);color:var(--cream)}
+.seg.s4{grid-template-columns:repeat(4,1fr)}
+.dhubs{display:flex;flex-direction:column;gap:8px}
+.dhub{display:grid;grid-template-columns:30px 1fr auto 18px;gap:12px;align-items:center;min-height:76px;padding:12px 12px 12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:inherit}
+.dhub:active{background:color-mix(in srgb,var(--sprout) 20%,var(--paper))}
+.dhub b{display:block;font-size:var(--fs-m);font-weight:700;line-height:1.35}
+.dhub div span{display:block;font-size:var(--fs-xs);color:var(--muted);margin-top:3px;line-height:1.4}
+.dhub em{font-style:normal;font-size:var(--fs-xs);font-weight:700;color:var(--forest-2);white-space:nowrap}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dhub em{color:var(--sprout)}}
+:root[data-theme="dark"] .dhub em{color:var(--sprout)}
+.dhub .chev{width:18px;height:18px;color:var(--muted)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .seg a[aria-current="page"]{background:var(--sprout);border-color:var(--sprout);color:#1F2A21}}
 :root[data-theme="dark"] .seg a[aria-current="page"]{background:var(--sprout);border-color:var(--sprout);color:#1F2A21}
 
@@ -460,7 +470,7 @@ body.go .theme .qt{opacity:1}
         <hr>
         <p class="kind">발제 2</p><p class="q">「분단의 현실에서 평화의 미래로, 통일교육의 방향 모색」</p><p class="sub2">평화·통일·민주시민교육으로의 패러다임 전환과 교육의 방향</p>
         <dl class="ppl"><dt>발제</dt><dd>윤철기 교수 <span class="o">(서울교육대학교 윤리교육과)</span></dd></dl>
-        <a class="rowlink" href="#docs" data-anchor="d-k1">발제문<span>PDF 2개</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></article></div>
+        <a class="rowlink" href="#docs-1" data-anchor="d-k1">발제문<span>PDF 2개</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></article></div>
     <div class="it" data-s="10:55" data-e="11:40"><p class="tm">10:55~11:40</p>
       <article class="card"><h2>종합토론 및 오픈마이크</h2>
         <p class="q">「갈등을 넘어 공존을 위한 역사·평화·통일교육의 실천 과제」</p>
@@ -484,9 +494,9 @@ body.go .theme .qt{opacity:1}
 <main class="wrap page">
   <div class="livebar" data-s="13:10" data-e="14:20" hidden>지금 진행 중<span>14:20 종료</span></div>
   <div class="intro"><p>세션 세 개가 동시에 열립니다. 명찰에 적힌 장소로 이동해 주세요.</p></div>
-  <article class="card" id="s21"><div class="chead"><span class="cell" aria-hidden="true">1</span><span class="lab">세션 1</span></div><h2>학생이 들려주는 역사, 독도, 해양 체험 이야기</h2><p class="q">「역사의 현장에서 배우고, 평화·통일의 미래를 꿈꾸다」</p><dl class="ppl"><dt>진행</dt><dd>구지숙 장학사</dd></dl><a class="place" href="#r-conf"><span class="fl-tag fl-3">3층</span><b>컨퍼런스룸</b><em>가는 길</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><a class="rowlink" href="#docs" data-anchor="d-s21">발표 자료<span>PDF 8개</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></article>
-<article class="card" id="s22"><div class="chead"><span class="cell" aria-hidden="true">2</span><span class="lab">세션 2</span></div><h2>역사 수업 사례 나눔</h2><p class="q">「수업으로 잇는 역사, 실천으로 여는 평화」</p><dl class="ppl"><dt>진행</dt><dd>방대광 교사 <span class="o">(고려대사대부고)</span></dd><dt>발표</dt><dd>오은정 수석교사 <span class="o">(서울신성초)</span><br>최석한 교사 <span class="o">(상계제일중)</span><br>강태원 교사 <span class="o">(언남고)</span></dd></dl><a class="place" href="#r-edu23"><span class="fl-tag fl-3">3층</span><b>교육실 2·3</b><em>가는 길</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><a class="rowlink" href="#docs" data-anchor="d-s22">발표 자료<span>PDF 3개</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></article>
-<article class="card" id="s23"><div class="chead"><span class="cell" aria-hidden="true">3</span><span class="lab">세션 3</span></div><h2>평화·통일 수업 사례 나눔</h2><p class="q">「교실에서 배우는 평화, 함께 그리는 통일」</p><dl class="ppl"><dt>진행</dt><dd>홍현진 교사 <span class="o">(서울국제고)</span></dd><dt>발표</dt><dd>차선영 교감 <span class="o">(동덕여중)</span><br>유서현 교사 <span class="o">(서울오금초)</span><br>백인하 교사 <span class="o">(서울반원초)</span><br>최유나 교사 <span class="o">(덕원중)</span><br>최주원 교사 <span class="o">(서울세그루패션디자인고)</span></dd></dl><a class="place" href="#r-b1d03"><span class="fl-tag fl-b">지하1층</span><b>회의실 B1D-03</b><em>가는 길</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><a class="rowlink" href="#docs" data-anchor="d-s23">발표 자료<span>PDF 5개</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></article>
+  <article class="card" id="s21"><div class="chead"><span class="cell" aria-hidden="true">1</span><span class="lab">세션 1</span></div><h2>학생이 들려주는 역사, 독도, 해양 체험 이야기</h2><p class="q">「역사의 현장에서 배우고, 평화·통일의 미래를 꿈꾸다」</p><dl class="ppl"><dt>진행</dt><dd>구지숙 장학사</dd></dl><a class="place" href="#r-conf"><span class="fl-tag fl-3">3층</span><b>컨퍼런스룸</b><em>가는 길</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><a class="rowlink" href="#docs-2" data-anchor="d-s21">발표 자료<span>PDF 8개</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></article>
+<article class="card" id="s22"><div class="chead"><span class="cell" aria-hidden="true">2</span><span class="lab">세션 2</span></div><h2>역사 수업 사례 나눔</h2><p class="q">「수업으로 잇는 역사, 실천으로 여는 평화」</p><dl class="ppl"><dt>진행</dt><dd>방대광 교사 <span class="o">(고려대사대부고)</span></dd><dt>발표</dt><dd>오은정 수석교사 <span class="o">(서울신성초)</span><br>최석한 교사 <span class="o">(상계제일중)</span><br>강태원 교사 <span class="o">(언남고)</span></dd></dl><a class="place" href="#r-edu23"><span class="fl-tag fl-3">3층</span><b>교육실 2·3</b><em>가는 길</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><a class="rowlink" href="#docs-2" data-anchor="d-s22">발표 자료<span>PDF 3개</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></article>
+<article class="card" id="s23"><div class="chead"><span class="cell" aria-hidden="true">3</span><span class="lab">세션 3</span></div><h2>평화·통일 수업 사례 나눔</h2><p class="q">「교실에서 배우는 평화, 함께 그리는 통일」</p><dl class="ppl"><dt>진행</dt><dd>홍현진 교사 <span class="o">(서울국제고)</span></dd><dt>발표</dt><dd>차선영 교감 <span class="o">(동덕여중)</span><br>유서현 교사 <span class="o">(서울오금초)</span><br>백인하 교사 <span class="o">(서울반원초)</span><br>최유나 교사 <span class="o">(덕원중)</span><br>최주원 교사 <span class="o">(서울세그루패션디자인고)</span></dd></dl><a class="place" href="#r-b1d03"><span class="fl-tag fl-b">지하1층</span><b>회의실 B1D-03</b><em>가는 길</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><a class="rowlink" href="#docs-2" data-anchor="d-s23">발표 자료<span>PDF 5개</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></article>
   <nav class="pn" aria-label="마당 이동"><a href="#m1"><small>이전</small>첫째 마당</a><a class="nx" href="#m3"><small>다음</small>셋째 마당</a></nav>
 </main>
 </div>
@@ -497,8 +507,8 @@ body.go .theme .qt{opacity:1}
 <main class="wrap page">
   <div class="livebar" data-s="14:30" data-e="15:40" hidden>지금 진행 중<span>15:40 종료</span></div>
   <div class="intro"><p>14:20~14:30 휴식 시간에 명찰에 적힌 셋째 마당 장소로 이동해 주세요.</p></div>
-  <article class="card" id="s31"><div class="chead"><span class="cell" aria-hidden="true">1</span><span class="lab">세션 1</span></div><h2>역사·평화·통일교육 지원 사례 나눔</h2><p class="q">「교육지원청별 역사교육 활성화 지원사업 운영 성과 공유」</p><dl class="ppl"><dt>진행</dt><dd>곽유정 장학사</dd></dl><a class="place" href="#r-edu23"><span class="fl-tag fl-3">3층</span><b>교육실 2·3</b><em>가는 길</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><a class="rowlink" href="#docs" data-anchor="d-s31">발표 자료<span>PDF 11개</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></article>
-<article class="card" id="s32"><div class="chead"><span class="cell" aria-hidden="true">2</span><span class="lab">세션 2</span></div><h2>역사교육자료센터 활용 수업방안</h2><p class="q">「아카이브에서 찾고, 메타버스로 체험하는 역사 수업」</p><dl class="ppl"><dt>진행</dt><dd>최세경 주무관</dd><dt>발표</dt><dd>김동은 교사 <span class="o">(번동중)</span><br>강민지 교사 <span class="o">(양강중)</span></dd></dl><a class="place" href="#r-edu1"><span class="fl-tag fl-3">3층</span><b>교육실 1(PC실)</b><em>가는 길</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><a class="rowlink" href="#docs" data-anchor="d-s32">발표 자료<span>PDF 2개</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></article>
+  <article class="card" id="s31"><div class="chead"><span class="cell" aria-hidden="true">1</span><span class="lab">세션 1</span></div><h2>역사·평화·통일교육 지원 사례 나눔</h2><p class="q">「교육지원청별 역사교육 활성화 지원사업 운영 성과 공유」</p><dl class="ppl"><dt>진행</dt><dd>곽유정 장학사</dd></dl><a class="place" href="#r-edu23"><span class="fl-tag fl-3">3층</span><b>교육실 2·3</b><em>가는 길</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><a class="rowlink" href="#docs-3" data-anchor="d-s31">발표 자료<span>PDF 11개</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></article>
+<article class="card" id="s32"><div class="chead"><span class="cell" aria-hidden="true">2</span><span class="lab">세션 2</span></div><h2>역사교육자료센터 활용 수업방안</h2><p class="q">「아카이브에서 찾고, 메타버스로 체험하는 역사 수업」</p><dl class="ppl"><dt>진행</dt><dd>최세경 주무관</dd><dt>발표</dt><dd>김동은 교사 <span class="o">(번동중)</span><br>강민지 교사 <span class="o">(양강중)</span></dd></dl><a class="place" href="#r-edu1"><span class="fl-tag fl-3">3층</span><b>교육실 1(PC실)</b><em>가는 길</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a><a class="rowlink" href="#docs-3" data-anchor="d-s32">발표 자료<span>PDF 2개</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></article>
 <article class="card" id="s33"><div class="chead"><span class="cell" aria-hidden="true">3</span><span class="lab">세션 3</span></div><h2>학생 롤게임 통일 토론</h2><dl class="ppl"><dt>진행</dt><dd>홍현진 장학사</dd></dl><a class="place" href="#r-conf"><span class="fl-tag fl-3">3층</span><b>컨퍼런스룸</b><em>가는 길</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></article>
 <article class="card" id="s34"><div class="chead"><span class="cell" aria-hidden="true">4</span><span class="lab">세션 4</span></div><h2>평화·통일교육 자료 전시</h2><dl class="ppl"><dt>구성</dt><dd>통일교육버스<br>서울학생 선상 해양평화 캠프<br>서울학생 통일 꿈이룸 페스타<br>통일교육 연구학교 <span class="o">(서울오금초 · 자양중)</span></dd><dt>전시</dt><dd>사업별 전시 패널 · 영상</dd></dl><a class="place" href="#r-lounge"><span class="fl-tag fl-b">지하1층</span><b>라운지</b><em>가는 길</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></article>
   <nav class="pn" aria-label="마당 이동"><a href="#m2"><small>이전</small>둘째 마당</a><a class="nx" href="#floors"><small>다음</small>층별 안내</a></nav>
@@ -509,15 +519,33 @@ body.go .theme .qt{opacity:1}
 <div class="view" lang="ko" data-view="docs" data-title="발제·발표 자료">
 <header class="bar"><div class="wrap"><button class="back" type="button" aria-label="뒤로 가기"><svg aria-hidden="true"><use href="#i-back"/></svg></button><h1 tabindex="-1">발제·발표 자료</h1></div><div class="ruler" aria-hidden="true"></div></header>
 <main class="wrap page">
+  <p class="lead-big">보실 자료의 <b>분류</b>를 고르세요.</p>
+  <nav class="dhubs" aria-label="자료 분류">
+    <a class="dhub" href="#docs-1"><span class="cell" aria-hidden="true">1</span><div><b>첫째 마당</b><span>주제별 발표 · 발제문</span></div><em>PDF 2편</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a class="dhub" href="#docs-2"><span class="cell" aria-hidden="true">2</span><div><b>둘째 마당</b><span>세션 3개 · 학생 체험, 수업 사례</span></div><em>PDF 16편</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a class="dhub" href="#docs-3"><span class="cell" aria-hidden="true">3</span><div><b>셋째 마당</b><span>세션 2개 · 지원 사례, 자료센터</span></div><em>PDF 13편</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a class="dhub" href="#docs-rep"><span class="cell" aria-hidden="true">4</span><div><b>2026 학교통일교육 프로젝트수업</b><span>학교별 운영결과보고서</span></div><em>PDF 20편</em><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+  </nav>
+</main>
+</div>
+
+<div class="view" lang="ko" data-view="docs-1" data-title="첫째 마당 자료">
+<header class="bar"><div class="wrap"><button class="back" type="button" aria-label="뒤로 가기"><svg aria-hidden="true"><use href="#i-back"/></svg></button><h1 tabindex="-1">첫째 마당 자료</h1></div><div class="wrap segw"><nav class="seg s4" aria-label="자료 분류 선택"><a href="#docs-1">첫째 마당</a><a href="#docs-2">둘째 마당</a><a href="#docs-3">셋째 마당</a><a href="#docs-rep">결과보고서</a></nav></div><div class="ruler" aria-hidden="true"></div></header>
+<main class="wrap page">
   <p class="notice">항목을 누르면 PDF가 새 창으로 열립니다.</p>
-  <h2 class="sec">첫째 마당 <small>주제별 발표</small></h2>
   <ul class="dl">
     <li id="d-k1" class="gh"><div><b>발제문</b><small>1층 대강당 · 10:00~12:10</small></div></li>
     <li><a class="f" href="/docs/1-1.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">1</span><div><b class="q">「역사 부정과 혐오의 현실, 역사교육의 역할과 과제」</b><small>김정인 교수(춘천교육대학교 사회과교육과)</small></div><span class="st">PDF 34쪽<br>4.5MB</span></a></li>
     <li id="d-k2" hidden></li>
     <li><a class="f" href="/docs/1-2.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">2</span><div><b class="q">「분단의 현실에서 평화의 미래로, 통일교육의 방향 모색」</b><small>평화·통일·민주시민교육으로의 패러다임 전환과 교육의 방향<br>윤철기 교수(서울교육대학교 윤리교육과)</small></div><span class="st">PDF 60쪽<br>7.3MB</span></a></li>
   </ul>
-  <h2 class="sec">둘째 마당</h2>
+</main>
+</div>
+
+<div class="view" lang="ko" data-view="docs-2" data-title="둘째 마당 자료">
+<header class="bar"><div class="wrap"><button class="back" type="button" aria-label="뒤로 가기"><svg aria-hidden="true"><use href="#i-back"/></svg></button><h1 tabindex="-1">둘째 마당 자료</h1></div><div class="wrap segw"><nav class="seg s4" aria-label="자료 분류 선택"><a href="#docs-1">첫째 마당</a><a href="#docs-2">둘째 마당</a><a href="#docs-3">셋째 마당</a><a href="#docs-rep">결과보고서</a></nav></div><div class="ruler" aria-hidden="true"></div></header>
+<main class="wrap page">
+  <p class="notice">항목을 누르면 PDF가 새 창으로 열립니다.</p>
   <ul class="dl">
     <li id="d-s21" class="gh"><div><b>세션 1 · 학생이 들려주는 역사, 독도, 해양 체험 이야기</b><small>진행 구지숙 장학사</small></div></li>
     <li><a class="f" href="/docs/2-1-01.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">1</span><div><b>1권역 도쿄</b><small>김민결·박정현·김시원</small></div><span class="st">PDF 16쪽<br>4.8MB</span></a></li>
@@ -543,7 +571,13 @@ body.go .theme .qt{opacity:1}
     <li><a class="f" href="/docs/2-3-04.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">4</span><div><b>통일에서 삶까지의 거리, 분단을 넘어 평화 공동체 상상하기</b><small>최유나 교사(덕원중)</small></div><span class="st">PDF 20쪽<br>2.6MB</span></a></li>
     <li><a class="f" href="/docs/2-3-05.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">5</span><div><b>3일의 체험을 1년의 배움으로</b><small>최주원 교사(서울세그루패션디자인고)</small></div><span class="st">PDF 36쪽<br>7.7MB</span></a></li>
   </ul>
-  <h2 class="sec">셋째 마당</h2>
+</main>
+</div>
+
+<div class="view" lang="ko" data-view="docs-3" data-title="셋째 마당 자료">
+<header class="bar"><div class="wrap"><button class="back" type="button" aria-label="뒤로 가기"><svg aria-hidden="true"><use href="#i-back"/></svg></button><h1 tabindex="-1">셋째 마당 자료</h1></div><div class="wrap segw"><nav class="seg s4" aria-label="자료 분류 선택"><a href="#docs-1">첫째 마당</a><a href="#docs-2">둘째 마당</a><a href="#docs-3">셋째 마당</a><a href="#docs-rep">결과보고서</a></nav></div><div class="ruler" aria-hidden="true"></div></header>
+<main class="wrap page">
+  <p class="notice">항목을 누르면 PDF가 새 창으로 열립니다.</p>
   <ul class="dl">
     <li id="d-s31" class="gh"><div><b>세션 1 · 역사·평화·통일교육 지원 사례 나눔</b><small>진행 곽유정 장학사</small></div></li>
     <li><a class="f" href="/docs/3-1-01.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">1</span><div><b>역사교육 활성화 지원사업 운영 성과</b><small>임윤정 장학사(동부교육지원청)</small></div><span class="st">PDF 10쪽<br>2.3MB</span></a></li>
@@ -563,9 +597,14 @@ body.go .theme .qt{opacity:1}
     <li><a class="f" href="/docs/3-2-01.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">1</span><div><b>메타버스 역사교육자료 1차 콘텐츠 시연 및 연수</b><small>김동은 교사(번동중)</small></div><span class="st">PDF 32쪽<br>3.7MB</span></a></li>
     <li><a class="f" href="/docs/3-2-02.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">2</span><div><b>2026 역사교육 아카이브 소개</b><small>강민지 교사(양강중)</small></div><span class="st">PDF 6쪽<br>841KB</span></a></li>
   </ul>
-  <h2 class="sec" id="d-rep">2026 학교통일교육 프로젝트수업 <small>운영결과보고서</small></h2>
+</main>
+</div>
+
+<div class="view" lang="ko" data-view="docs-rep" data-title="운영결과보고서">
+<header class="bar"><div class="wrap"><button class="back" type="button" aria-label="뒤로 가기"><svg aria-hidden="true"><use href="#i-back"/></svg></button><h1 tabindex="-1">운영결과보고서</h1></div><div class="wrap segw"><nav class="seg s4" aria-label="자료 분류 선택"><a href="#docs-1">첫째 마당</a><a href="#docs-2">둘째 마당</a><a href="#docs-3">셋째 마당</a><a href="#docs-rep">결과보고서</a></nav></div><div class="ruler" aria-hidden="true"></div></header>
+<main class="wrap page">
   <ul class="dl">
-    <li class="gh"><div><b>학교별 운영결과보고서 20편</b><small>학교를 누르면 보고서(PDF)가 열립니다.</small></div></li>
+    <li id="d-rep" class="gh"><div><b>학교별 운영결과보고서 20편</b><small>학교를 누르면 보고서(PDF)가 열립니다.</small></div></li>
     <li><a class="f" href="/docs/report/01_%EA%B0%9C%ED%8F%AC%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90_2026%20%ED%95%99%EA%B5%90%ED%86%B5%EC%9D%BC%EA%B5%90%EC%9C%A1%20%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%88%98%EC%97%85%20%EC%9A%B4%EC%98%81%EA%B2%B0%EA%B3%BC%EB%B3%B4%EA%B3%A0%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">1</span><div><b>개포고등학교</b><small>남북 통일, 글로벌 경제 창출의 플랫폼 조성 프로젝트</small></div><span class="st">PDF 2쪽<br>106KB</span></a></li>
     <li><a class="f" href="/docs/report/02_%EA%B2%BD%EB%B3%B5%EC%97%AC%EC%9E%90%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90_2026%20%ED%95%99%EA%B5%90%ED%86%B5%EC%9D%BC%EA%B5%90%EC%9C%A1%20%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%88%98%EC%97%85%20%EC%9A%B4%EC%98%81%EA%B2%B0%EA%B3%BC%EB%B3%B4%EA%B3%A0%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">2</span><div><b>경복여자고등학교</b><small>우리는 하나다! 통일프로젝트</small></div><span class="st">PDF 3쪽<br>164KB</span></a></li>
     <li><a class="f" href="/docs/report/03_%EC%84%9C%EC%9A%B8%EC%98%81%EC%83%81%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90_2026%20%ED%95%99%EA%B5%90%ED%86%B5%EC%9D%BC%EA%B5%90%EC%9C%A1%20%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%88%98%EC%97%85%20%EC%9A%B4%EC%98%81%EA%B2%B0%EA%B3%BC%EB%B3%B4%EA%B3%A0%EC%84%9C.pdf" target="_blank" rel="noopener"><span class="cell" aria-hidden="true">3</span><div><b>서울영상고등학교</b><small>분단을 찍고, 평화를 그리다</small></div><span class="st">PDF 4쪽<br>202KB</span></a></li>
@@ -684,7 +723,7 @@ body.go .theme .qt{opacity:1}
 <nav class="tabbar" lang="ko" aria-label="주 메뉴"><div class="wrap">
   <a href="#home" data-t="home"><svg aria-hidden="true"><use href="#i-home"/></svg>처음</a>
   <a href="#m1" data-t="m1 m2 m3" id="tabSched"><svg aria-hidden="true"><use href="#i-cal"/></svg>일정</a>
-  <a href="#docs" data-t="docs"><svg aria-hidden="true"><use href="#i-doc"/></svg>자료</a>
+  <a href="#docs" data-t="docs docs-1 docs-2 docs-3 docs-rep"><svg aria-hidden="true"><use href="#i-doc"/></svg>자료</a>
   <a href="#floors" data-t="floors info r-hall r-conf r-edu23 r-edu1 r-cafe r-b1d03 r-lounge"><svg aria-hidden="true"><use href="#i-map"/></svg>길 찾기</a>
 </div></nav>
 
@@ -704,15 +743,15 @@ body.go .theme .qt{opacity:1}
   var CH='<svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>';
   function chip(f,label,room,r){var c={'3':'fl-3','1':'fl-1','b':'fl-b'}[f];return '<a href="#'+r+'"><span class="fl-tag '+c+'">'+label+'</span>'+room+'</a>';}
   var P=[
-    {s:'00:00',e:'10:00',t:'10:00 개막',w:'1층 로비에서 등록한 뒤 1층 대강당으로 입장합니다.',a:[['#m1','첫째 마당 일정'],['#docs','자료 받기','d-k1']]},
-    {s:'10:00',e:'10:05',t:'첫째 마당 · 개막식',w:'1층 대강당',a:[['#m1','첫째 마당 일정'],['#docs','자료 받기','d-k1']]},
-    {s:'10:05',e:'10:55',t:'첫째 마당 · 주제별 발표',w:'1층 대강당',a:[['#docs','발제문 받기','d-k1'],['#m1','첫째 마당 일정']]},
-    {s:'10:55',e:'11:40',t:'첫째 마당 · 종합토론 및 오픈마이크',w:'1층 대강당',a:[['#m1','첫째 마당 일정'],['#docs','발제문 받기','d-k1']]},
-    {s:'11:40',e:'12:10',t:'첫째 마당 · 특별공연',w:'1층 대강당',a:[['#m1','첫째 마당 일정'],['#docs','발제문 받기','d-k1']]},
-    {s:'12:10',e:'13:10',t:'점심',w:'지하1층 카페테리아',a:[['#r-cafe','카페테리아 가는 길'],['#docs','자료 받기','d-s21']]},
-    {s:'13:10',e:'14:20',t:'둘째 마당',w:'명찰에 적힌 세션 장소',a:[['#m2','둘째 마당 세션 보기'],['#docs','발표 자료 받기','d-s21']]},
-    {s:'14:20',e:'14:30',t:'휴식 · 이동',w:'명찰에 적힌 셋째 마당 장소',brk:1,a:[['#m3','셋째 마당 세션 보기'],['#docs','발표 자료 받기','d-s31'],['/survey','만족도 설문']]},
-    {s:'14:30',e:'15:40',t:'셋째 마당',w:'명찰에 적힌 세션 장소',a:[['#m3','셋째 마당 세션 보기'],['#docs','발표 자료 받기','d-s31'],['/survey','만족도 설문']]}];
+    {s:'00:00',e:'10:00',t:'10:00 개막',w:'1층 로비에서 등록한 뒤 1층 대강당으로 입장합니다.',a:[['#m1','첫째 마당 일정'],['#docs-1','자료 받기','d-k1']]},
+    {s:'10:00',e:'10:05',t:'첫째 마당 · 개막식',w:'1층 대강당',a:[['#m1','첫째 마당 일정'],['#docs-1','자료 받기','d-k1']]},
+    {s:'10:05',e:'10:55',t:'첫째 마당 · 주제별 발표',w:'1층 대강당',a:[['#docs-1','발제문 받기','d-k1'],['#m1','첫째 마당 일정']]},
+    {s:'10:55',e:'11:40',t:'첫째 마당 · 종합토론 및 오픈마이크',w:'1층 대강당',a:[['#m1','첫째 마당 일정'],['#docs-1','발제문 받기','d-k1']]},
+    {s:'11:40',e:'12:10',t:'첫째 마당 · 특별공연',w:'1층 대강당',a:[['#m1','첫째 마당 일정'],['#docs-1','발제문 받기','d-k1']]},
+    {s:'12:10',e:'13:10',t:'점심',w:'지하1층 카페테리아',a:[['#r-cafe','카페테리아 가는 길'],['#docs-2','자료 받기','d-s21']]},
+    {s:'13:10',e:'14:20',t:'둘째 마당',w:'명찰에 적힌 세션 장소',a:[['#m2','둘째 마당 세션 보기'],['#docs-2','발표 자료 받기','d-s21']]},
+    {s:'14:20',e:'14:30',t:'휴식 · 이동',w:'명찰에 적힌 셋째 마당 장소',brk:1,a:[['#m3','셋째 마당 세션 보기'],['#docs-3','발표 자료 받기','d-s31'],['/survey','만족도 설문']]},
+    {s:'14:30',e:'15:40',t:'셋째 마당',w:'명찰에 적힌 세션 장소',a:[['#m3','셋째 마당 세션 보기'],['#docs-3','발표 자료 받기','d-s31'],['/survey','만족도 설문']]}];
   function st(){
     var k=kst(), dd=Math.round((Date.UTC(EV.y,EV.m-1,EV.d)-Date.UTC(k.y,k.m-1,k.d))/864e5);
     if(dd>0) return {mode:'before',dd:dd,k:k};
@@ -720,7 +759,7 @@ body.go .theme .qt{opacity:1}
     for(var i=0;i<P.length;i++) if(k.min>=M(P[i].s)&&k.min<M(P[i].e)) return {mode:'live',i:i,k:k};
     return {mode:'after',k:k};
   }
-  function btns(a){ return '<div class="act">'+a.map(function(x,j){ var doc=x[0]==='#docs'; return '<a class="btn'+(j?'':' pri')+(doc?' doc':'')+'" href="'+x[0]+'"'+(x[2]?' data-anchor="'+x[2]+'"':'')+'>'+(doc?'<svg aria-hidden="true" width="16" height="16"><use href="#i-doc"/></svg>':'')+x[1]+'</a>'; }).join('')+'</div>'; }
+  function btns(a){ return '<div class="act">'+a.map(function(x,j){ var doc=x[0].indexOf('#docs')===0; return '<a class="btn'+(j?'':' pri')+(doc?' doc':'')+'" href="'+x[0]+'"'+(x[2]?' data-anchor="'+x[2]+'"':'')+'>'+(doc?'<svg aria-hidden="true" width="16" height="16"><use href="#i-doc"/></svg>':'')+x[1]+'</a>'; }).join('')+'</div>'; }
   var lastKey='';
   function renderTime(){
     var s=st(), card=document.getElementById('nowCard'), b=document.getElementById('nowBody'), h=document.getElementById('nowH'), html='';
@@ -741,7 +780,7 @@ body.go .theme .qt{opacity:1}
       html+=btns(p.a);
     } else {
       h.textContent='포럼을 마쳤습니다';
-      html='<p class="big">함께해 주셔서 감사합니다</p><p class="sub">오늘 나눈 배움이 교실로 이어지기를 바랍니다.<br>더 나은 포럼을 위해 만족도 설문에 참여해 주세요.<span style="white-space:nowrap"> (약 2분)</span></p>'+btns([['/survey','만족도 설문 참여하기'],['#docs','발표 자료 다시 보기','d-k1']]);
+      html='<p class="big">함께해 주셔서 감사합니다</p><p class="sub">오늘 나눈 배움이 교실로 이어지기를 바랍니다.<br>더 나은 포럼을 위해 만족도 설문에 참여해 주세요.<span style="white-space:nowrap"> (약 2분)</span></p>'+btns([['/survey','만족도 설문 참여하기'],['#docs','발표 자료 다시 보기']]);
     }
     if(key!==lastKey){ b.innerHTML=html; lastKey=key; }
     // 일정 목록 · 타임라인
