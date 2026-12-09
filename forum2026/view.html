@@ -231,6 +231,8 @@ main{max-width:760px;margin:0 auto;padding:14px max(10px,env(safe-area-inset-lef
   var done=false, to=setTimeout(function(){ if(!done){ done=true; pdfMode(); } },8000);
   fetch('/docs/pg/manifest.json',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }).then(function(man){
     if(done) return; done=true; clearTimeout(to);
+    // 예전 이름(2026)으로 연 경우 바뀐 이름(2025)으로 이어 줌
+    if(man && !man[f] && f.indexOf('_2026 학교통일교육')>-1){ var f2=f.replace('_2026 학교통일교육','_2025 학교통일교육'); if(man[f2]){ f=f2; $('save').href=f; $('open').href=f; $('save').setAttribute('download',f.split('/').pop()); } }
     var m=man && man[f];
     if(m && m.p && m.p.length) imageMode(m); else pdfMode();
   }).catch(function(){ if(done) return; done=true; clearTimeout(to); pdfMode(); });
