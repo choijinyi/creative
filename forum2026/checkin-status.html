@@ -43,13 +43,12 @@ small.u{color:var(--muted)}
   </form>
   <section id="app" hidden>
     <div class="bar">
-      <input type="search" id="q" placeholder="이름·소속·번호 검색">
-      <select id="flt"><option value="all">전체</option><option value="no">미등록만</option><option value="yes">등록만</option><option value="walk">현장 등록(명단 외)</option></select>
+      <input type="search" id="q" placeholder="이름·소속 검색">
       <button type="button" id="ref">새로 고침</button>
       <button type="button" id="csv">엑셀(CSV) 받기</button>
     </div>
     <small class="u" id="upd"></small>
-    <table><thead><tr><th>번호</th><th>이름 · 소속</th><th>구분</th><th>등록</th></tr></thead><tbody id="tb"></tbody></table>
+    <table><thead><tr><th>번호</th><th>이름 · 소속</th><th>등록</th></tr></thead><tbody id="tb"></tbody></table>
   </section>
 </main>
 <script>
@@ -58,22 +57,17 @@ small.u{color:var(--muted)}
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function load(){
     return fetch('/api/checkin?key='+encodeURIComponent(KEY),{cache:'no-store'}).then(function(r){if(r.status===403)throw 403;return r.json()}).then(function(j){
-      D=j; $('stat').innerHTML='등록 <span>'+j.checked+'</span> / '+j.total+' · 현장 <span>'+j.walkin+'</span>';
+      D=j; $('stat').innerHTML='등록 <span>'+j.count+'</span>명';
       $('upd').textContent='마지막 갱신 '+new Date().toLocaleTimeString('ko-KR')+' · 30초마다 자동 갱신'; draw();
     });
   }
   function draw(){
-    if(!D)return; var q=$('q').value.replace(/\s+/g,''), f=$('flt').value, rows=[];
-    if(f!=='walk') D.people.forEach(function(p){
-      if(f==='no'&&p.at)return; if(f==='yes'&&!p.at)return;
-      if(q&&(String(p.id)+p.name+p.org).replace(/\s+/g,'').indexOf(q)<0)return;
-      rows.push('<tr class="'+(p.at?'':'no')+'"><td class="n">'+p.id+'</td><td><b>'+esc(p.name)+'</b><div class="org">'+esc(p.org)+'</div></td><td>'+esc(p.kind)+'</td><td class="t">'+(p.at?esc(p.at.slice(11,16)):'미등록')+'</td></tr>');
+    if(!D)return; var q=$('q').value.replace(/\s+/g,''), rows=[];
+    D.rows.slice().reverse().forEach(function(r){
+      if(q&&(r.name+r.org).replace(/\s+/g,'').indexOf(q)<0)return;
+      rows.push('<tr><td class="n">'+r.no+'</td><td><b>'+esc(r.name)+'</b><div class="org">'+esc(r.org)+'</div></td><td class="t">'+esc(r.at.slice(11,16))+'</td></tr>');
     });
-    if(f==='all'||f==='walk'||f==='yes') D.walkins.forEach(function(w){
-      if(q&&(w.name+w.org).replace(/\s+/g,'').indexOf(q)<0)return;
-      rows.push('<tr><td class="n">현장</td><td><b>'+esc(w.name)+'</b><div class="org">'+esc(w.org)+'</div></td><td>'+esc(w.kind)+'</td><td class="t">'+esc(w.at.slice(11,16))+'</td></tr>');
-    });
-    $('tb').innerHTML=rows.join('')||'<tr><td colspan="4">해당 없음</td></tr>';
+    $('tb').innerHTML=rows.join('')||'<tr><td colspan="3">아직 없음</td></tr>';
   }
   function start(k){
     KEY=k; load().then(function(){
@@ -83,7 +77,7 @@ small.u{color:var(--muted)}
     }).catch(function(){$('lerr').hidden=false});
   }
   $('login').addEventListener('submit',function(e){e.preventDefault();start($('key').value)});
-  $('q').addEventListener('input',draw); $('flt').addEventListener('change',draw);
+  $('q').addEventListener('input',draw);
   $('ref').addEventListener('click',function(){load().catch(function(){})});
   $('csv').addEventListener('click',function(){location.href='/api/checkin?format=csv&key='+encodeURIComponent(KEY)});
   try{var s=sessionStorage.getItem('ck'); if(s)start(s)}catch(e){}
