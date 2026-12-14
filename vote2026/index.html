@@ -112,7 +112,7 @@ else {
   $('yes').onclick = async () => {
     $('yes').disabled = true; $('yes').textContent = '보내는 중…';
     try {
-      const ctl = new AbortController(); setTimeout(() => ctl.abort(), 30000);
+      const ctl = new AbortController(); setTimeout(() => ctl.abort(), 58000);
       const r = await fetch('/api/vote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ device: deviceId(), picks: sel }), signal: ctl.signal });
       if (r.ok || r.status === 409) {
         store(KEY + '-done', '1'); cookie('vdone', '1'); store(KEY + '-picks', JSON.stringify(sel));
