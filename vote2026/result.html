@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우수 발표 권역 투표 결과</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root { --y:#F9CA2E; --w:#fff; --soft:rgba(255,255,255,.14); }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; }
+  body { font-family:Pretendard, sans-serif; color:#fff; background:linear-gradient(100deg,#264d9c 0%,#2363ad 45%,#2a8dc0 100%); overflow:hidden; }
+  .bgc { position:fixed; border-radius:50%; background:rgba(255,255,255,.07); pointer-events:none; }
+  .stage { position:relative; width:100vw; height:100vh; display:flex; flex-direction:column; align-items:center; padding:4.2vh 6vw 3vh; }
+  .event { font-size:clamp(14px,1.6vw,22px); font-weight:700; letter-spacing:.2px; opacity:.95; }
+  .bar1 { width:44px; height:3px; background:var(--y); margin:1.4vh 0 2vh; border-radius:2px; }
+  h1 { margin:0; font-size:clamp(30px,4.4vw,64px); font-weight:800; letter-spacing:-.5px; }
+  .main { flex:1; width:100%; display:flex; align-items:center; justify-content:center; }
+  /* 대기 화면 */
+  .wait { display:flex; align-items:center; gap:6vw; }
+  .qrbox { background:#fff; border-radius:22px; padding:18px; box-shadow:0 10px 30px rgba(0,20,60,.25); }
+  .qrbox img { display:block; width:clamp(180px,22vw,320px); height:auto; }
+  .qrcap { text-align:center; color:#33405a; font-weight:700; font-size:clamp(14px,1.4vw,20px); margin-top:10px; }
+  .cnt { text-align:center; }
+  .cnt .lab { font-size:clamp(18px,2vw,30px); font-weight:700; color:var(--y); }
+  .cnt .num { font-size:clamp(90px,13vw,200px); font-weight:800; line-height:1; margin:1vh 0; font-variant-numeric:tabular-nums; }
+  .cnt .num small { font-size:.3em; font-weight:700; margin-left:.15em; }
+  .cnt .msg { font-size:clamp(16px,1.8vw,26px); opacity:.92; }
+  .pulse { animation:pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity:.55; } }
+  .bump { animation:bump .5s ease; }
+  @keyframes bump { 40% { transform:scale(1.12); } }
+  /* 결과 화면 */
+  .res { width:min(1200px,100%); }
+  .row { display:grid; grid-template-columns:clamp(70px,7vw,110px) clamp(180px,22vw,320px) 1fr; align-items:center; gap:1.6vw; margin:1.6vh 0; opacity:0; transform:translateY(12px); transition:opacity .5s, transform .5s; }
+  .row.in { opacity:1; transform:none; }
+  .rk { justify-self:center; font-weight:800; font-size:clamp(18px,1.9vw,28px); width:clamp(56px,5.4vw,84px); height:clamp(56px,5.4vw,84px); border-radius:50%; display:grid; place-items:center; background:var(--soft); }
+  .row.win .rk { background:var(--y); color:#1f3f86; }
+  .nm { font-weight:800; font-size:clamp(20px,2.3vw,34px); white-space:nowrap; }
+  .track { position:relative; height:clamp(40px,5.6vh,64px); background:var(--soft); border-radius:12px; overflow:hidden; }
+  .fill { position:absolute; inset:0 auto 0 0; width:0; background:rgba(255,255,255,.85); border-radius:12px; transition:width 1.6s cubic-bezier(.2,.8,.2,1); }
+  .row.win .fill { background:var(--y); }
+  .v { position:absolute; right:16px; top:50%; transform:translateY(-50%); font-weight:800; font-size:clamp(18px,2vw,30px); color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.25); font-variant-numeric:tabular-nums; }
+  .foot { font-size:clamp(14px,1.4vw,20px); opacity:.85; margin-top:1vh; }
+  /* 운영 버튼 */
+  .admin { position:fixed; left:12px; bottom:12px; display:flex; gap:8px; align-items:center; background:rgba(0,0,0,.35); padding:8px 10px; border-radius:12px; font-size:13px; z-index:9; }
+  .admin button { font:inherit; font-weight:700; border:0; border-radius:8px; padding:8px 12px; cursor:pointer; background:#fff; color:#1f3f86; }
+  .admin button.on { background:var(--y); }
+  .admin .pv { margin-left:6px; opacity:.9; }
+  .admin.hide { opacity:.15; } .admin.hide:hover { opacity:1; } .admin .pv { display:none; } .admin:hover .pv { display:inline; }
+  .err { position:fixed; right:14px; bottom:12px; font-size:12px; opacity:.6; }
+</style>
+</head>
+<body>
+<div class="bgc" style="width:46vw;height:46vw;left:-18vw;top:-20vw"></div>
+<div class="bgc" style="width:12vw;height:12vw;left:14vw;top:13vh"></div>
+<div class="stage">
+  <div class="event">2026년도 통일+센터 총괄운영위원회 및 워크숍</div>
+  <div class="bar1"></div>
+  <h1>우수 발표 권역 투표</h1>
+  <div class="main" id="main"></div>
+  <div class="foot" id="foot"></div>
+</div>
+<div class="err" id="err"></div>
+<script>
+const KEY = new URLSearchParams(location.search).get('key') || '';
+let last = null, shownReveal = false, lastVoters = -1;
+const $ = id => document.getElementById(id);
+function waitView(d) {
+  const open = d.state === 'open';
+  if (!$('cntnum')) {
+    $('main').innerHTML = '<div class="wait"><div class="qrbox" id="qrb"><img src="/qr.png" alt="투표 QR"><div class="qrcap">QR을 찍어 투표해 주세요</div></div>' +
+      '<div class="cnt"><div class="lab">지금까지 참여</div><div class="num" id="cntnum">0<small>명</small></div><div class="msg" id="cntmsg"></div></div></div>';
+  }
+  $('qrb').style.display = open ? '' : 'none';
+  if (d.voters !== lastVoters) { $('cntnum').innerHTML = d.voters + '<small>명</small>'; if (lastVoters >= 0) { $('cntnum').classList.remove('bump'); void $('cntnum').offsetWidth; $('cntnum').classList.add('bump'); } lastVoters = d.voters; }
+  $('cntmsg').textContent = open ? '우수 발표 권역 2곳을 골라 주세요' : '투표가 마감되었어요 · 잠시 후 결과를 공개합니다';
+  $('cntmsg').className = 'msg' + (open ? '' : ' pulse');
+  $('foot').textContent = '';
+  shownReveal = false;
+}
+function revealView(d) {
+  const list = d.counts.slice().sort((a, b) => b.votes - a.votes);
+  const max = Math.max(1, ...list.map(x => x.votes));
+  let rank = 0, prev = null;
+  list.forEach((x, i) => { if (x.votes !== prev) { rank = i + 1; prev = x.votes; } x.rank = rank; });
+  const sig = JSON.stringify(list);
+  if (shownReveal === sig) return;
+  const first = !shownReveal; shownReveal = sig;
+  $('main').innerHTML = '<div class="res">' + list.map(x =>
+    '<div class="row' + (x.rank <= 2 && x.votes > 0 ? ' win' : '') + '"><div class="rk">' + x.rank + '위</div><div class="nm"></div>' +
+    '<div class="track"><div class="fill"></div><div class="v">0</div></div></div>').join('') + '</div>';
+  const rows = [...document.querySelectorAll('.row')];
+  rows.forEach((r, i) => { r.querySelector('.nm').textContent = list[i].name; });
+  // 아래 순위부터 차례로 등장 → 1위가 마지막
+  const order = rows.map((r, i) => i).reverse();
+  order.forEach((i, k) => setTimeout(() => {
+    const r = rows[i], x = list[i];
+    r.classList.add('in');
+    setTimeout(() => {
+      r.querySelector('.fill').style.width = (x.votes / max * 100) + '%';
+      const v = r.querySelector('.v'), t0 = performance.now(); if (x.votes / max > 0.82) { v.style.color = '#1f3f86'; v.style.textShadow = 'none'; }
+      (function tick(t) { const p = Math.min(1, (t - t0) / 1600); v.textContent = Math.round(x.votes * (1 - Math.pow(1 - p, 3))) + '표'; if (p < 1) requestAnimationFrame(tick); })(t0);
+    }, 250);
+  }, first ? k * 900 : 0));
+  $('foot').textContent = '참여 ' + d.voters + '명 · 1인 2표';
+}
+function adminBar(d) {
+  if (!d.admin) return;
+  let a = document.querySelector('.admin');
+  if (!a) {
+    a = document.createElement('div'); a.className = 'admin hide';
+    a.innerHTML = '<button data-s="open">투표 받기</button><button data-s="closed">마감</button><button data-s="revealed">결과 공개</button><span class="pv"></span>';
+    a.onclick = async e => { const s = e.target.dataset?.s; if (!s) return; if (s === 'revealed' && !confirm('결과를 화면에 공개할까요?')) return;
+      e.target.disabled = true; await fetch('/api/result', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: KEY, state: s }) }); e.target.disabled = false; load(); };
+    document.body.appendChild(a);
+  }
+  a.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.s === d.state));
+  a.querySelector('.pv').textContent = d.counts ? '미리보기: ' + d.counts.map(c => c.name.slice(0, 2) + ' ' + c.votes).join(' · ') : '';
+}
+async function load() {
+  try {
+    const r = await fetch('/api/result' + (KEY ? '?key=' + encodeURIComponent(KEY) : ''), { cache: 'no-store' });
+    const d = await r.json(); if (!r.ok) throw 0;
+    $('err').textContent = '';
+    if (d.state === 'revealed' && d.counts) revealView(d); else waitView(d);
+    adminBar(d); last = d;
+  } catch (e) { $('err').textContent = '연결 재시도 중…'; }
+}
+load(); setInterval(load, 3000);
+</script>
+</body>
+</html>
