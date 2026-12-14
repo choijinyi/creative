@@ -33,22 +33,34 @@
   @keyframes bump { 40% { transform:scale(1.12); } }
   /* 결과 화면 */
   .res { width:min(1200px,100%); }
-  .row { display:grid; grid-template-columns:clamp(70px,7vw,110px) clamp(180px,22vw,320px) 1fr; align-items:center; gap:1.6vw; margin:1.6vh 0; opacity:0; transform:translateY(12px); transition:opacity .5s, transform .5s; }
+  .row { display:grid; grid-template-columns:clamp(70px,7vw,110px) clamp(180px,22vw,320px) 1fr clamp(70px,7vw,110px); align-items:center; gap:1.6vw; margin:1.6vh 0; opacity:0; transform:translateY(12px); transition:opacity .5s, transform .5s; }
   .row.in { opacity:1; transform:none; }
   .rk { justify-self:center; font-weight:800; font-size:clamp(18px,1.9vw,28px); width:clamp(56px,5.4vw,84px); height:clamp(56px,5.4vw,84px); border-radius:50%; display:grid; place-items:center; background:var(--soft); }
-  .row.win .rk { background:var(--y); color:#1f3f86; }
+  .row.win .rk { background:var(--y); color:#1f3f86; } .row.win .v { color:var(--y); }
   .nm { font-weight:800; font-size:clamp(20px,2.3vw,34px); white-space:nowrap; }
   .track { position:relative; height:clamp(40px,5.6vh,64px); background:var(--soft); border-radius:12px; overflow:hidden; }
   .fill { position:absolute; inset:0 auto 0 0; width:0; background:rgba(255,255,255,.85); border-radius:12px; transition:width 1.6s cubic-bezier(.2,.8,.2,1); }
   .row.win .fill { background:var(--y); }
-  .v { position:absolute; right:16px; top:50%; transform:translateY(-50%); font-weight:800; font-size:clamp(18px,2vw,30px); color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.25); font-variant-numeric:tabular-nums; }
+  .v { text-align:right; font-weight:800; font-size:clamp(18px,2vw,30px); color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.25); font-variant-numeric:tabular-nums; }
   .foot { font-size:clamp(14px,1.4vw,20px); opacity:.85; margin-top:1vh; }
   /* 운영 버튼 */
-  .admin { position:fixed; left:12px; bottom:12px; display:flex; gap:8px; align-items:center; background:rgba(0,0,0,.35); padding:8px 10px; border-radius:12px; font-size:13px; z-index:9; }
+  .admin { z-index:10; position:fixed; left:12px; bottom:12px; display:flex; gap:8px; align-items:center; background:rgba(0,0,0,.35); padding:8px 10px; border-radius:12px; font-size:13px; z-index:9; }
   .admin button { font:inherit; font-weight:700; border:0; border-radius:8px; padding:8px 12px; cursor:pointer; background:#fff; color:#1f3f86; }
   .admin button.on { background:var(--y); }
   .admin .pv { margin-left:6px; opacity:.9; }
   .admin.hide { opacity:.15; } .admin.hide:hover { opacity:1; } .admin .pv { display:none; } .admin:hover .pv { display:inline; }
+  .cele { position:fixed; inset:0; z-index:8; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; background:radial-gradient(circle at 50% 45%, #3a7fd0 0%, #244e9e 60%, #1b3d82 100%); }
+  .cele.show { display:flex; animation:fadein .6s ease; }
+  @keyframes fadein { from { opacity:0; } }
+  .cele canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .cele .ev { font-size:clamp(14px,1.6vw,22px); font-weight:700; opacity:.9; }
+  .cele .crown { font-size:clamp(28px,3vw,44px); font-weight:800; color:var(--y); margin:3vh 0 1vh; letter-spacing:2px; }
+  .cele .win { font-size:clamp(54px,8.5vw,140px); font-weight:800; line-height:1.15; letter-spacing:-1px; text-shadow:0 6px 30px rgba(0,0,0,.25); animation:pop .9s cubic-bezier(.2,1.4,.4,1) both .3s; }
+  .cele .win div + div { margin-top:.6vh; }
+  @keyframes pop { from { transform:scale(.6); opacity:0; } }
+  .cele .sub { margin-top:3vh; font-size:clamp(20px,2.4vw,36px); font-weight:700; }
+  .cele .sub b { color:var(--y); }
+  .cele .badge { margin-top:2.4vh; display:inline-block; padding:10px 26px; border-radius:999px; background:var(--y); color:#1f3f86; font-weight:800; font-size:clamp(16px,1.8vw,26px); }
   .err { position:fixed; right:14px; bottom:12px; font-size:12px; opacity:.6; }
 </style>
 </head>
@@ -62,6 +74,7 @@
   <div class="main" id="main"></div>
   <div class="foot" id="foot"></div>
 </div>
+<div class="cele" id="cele"><canvas id="cf"></canvas><div class="ev">2026년도 통일+센터 총괄운영위원회 및 워크숍</div><div class="crown">우수 발표 권역 1위</div><div class="win" id="winname"></div><div class="sub" id="winsub"></div><div class="badge">축하합니다!</div></div>
 <div class="err" id="err"></div>
 <script>
 const KEY = new URLSearchParams(location.search).get('key') || '';
@@ -89,8 +102,8 @@ function revealView(d) {
   if (shownReveal === sig) return;
   const first = !shownReveal; shownReveal = sig;
   $('main').innerHTML = '<div class="res">' + list.map(x =>
-    '<div class="row' + (x.rank <= 2 && x.votes > 0 ? ' win' : '') + '"><div class="rk">' + x.rank + '위</div><div class="nm"></div>' +
-    '<div class="track"><div class="fill"></div><div class="v">0</div></div></div>').join('') + '</div>';
+    '<div class="row' + (x.rank === 1 && x.votes > 0 ? ' win' : '') + '"><div class="rk">' + x.rank + '위</div><div class="nm"></div>' +
+    '<div class="track"><div class="fill"></div></div><div class="v">0</div></div>').join('') + '</div>';
   const rows = [...document.querySelectorAll('.row')];
   rows.forEach((r, i) => { r.querySelector('.nm').textContent = list[i].name; });
   // 아래 순위부터 차례로 등장 → 1위가 마지막
@@ -100,7 +113,7 @@ function revealView(d) {
     r.classList.add('in');
     setTimeout(() => {
       r.querySelector('.fill').style.width = (x.votes / max * 100) + '%';
-      const v = r.querySelector('.v'), t0 = performance.now(); if (x.votes / max > 0.82) { v.style.color = '#1f3f86'; v.style.textShadow = 'none'; }
+      const v = r.querySelector('.v'), t0 = performance.now();
       (function tick(t) { const p = Math.min(1, (t - t0) / 1600); v.textContent = Math.round(x.votes * (1 - Math.pow(1 - p, 3))) + '표'; if (p < 1) requestAnimationFrame(tick); })(t0);
     }, 250);
   }, first ? k * 900 : 0));
@@ -111,13 +124,42 @@ function adminBar(d) {
   let a = document.querySelector('.admin');
   if (!a) {
     a = document.createElement('div'); a.className = 'admin hide';
-    a.innerHTML = '<button data-s="open">투표 받기</button><button data-s="closed">마감</button><button data-s="revealed">결과 공개</button><span class="pv"></span>';
-    a.onclick = async e => { const s = e.target.dataset?.s; if (!s) return; if (s === 'revealed' && !confirm('결과를 화면에 공개할까요?')) return;
+    a.innerHTML = '<button data-s="open">투표 받기</button><button data-s="closed">마감</button><button data-s="revealed">결과 공개</button><button data-c="1" id="cbtn">1위 축하</button><span class="pv"></span>';
+    a.onclick = async e => { if (e.target.dataset?.c) { const on = !$('cele').classList.contains('show'); celebrate(on); e.target.textContent = on ? '결과로 돌아가기' : '1위 축하'; return; } const s = e.target.dataset?.s; if (!s) return; if (s === 'revealed' && !confirm('결과를 화면에 공개할까요?')) return;
       e.target.disabled = true; await fetch('/api/result', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: KEY, state: s }) }); e.target.disabled = false; load(); };
     document.body.appendChild(a);
   }
-  a.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.s === d.state));
+  a.querySelectorAll('button[data-s]').forEach(b => b.classList.toggle('on', b.dataset.s === d.state));
+  $('cbtn').style.display = d.state === 'revealed' ? '' : 'none';
+  if (d.state !== 'revealed' && $('cele').classList.contains('show')) { celebrate(false); $('cbtn').textContent = '1위 축하'; }
   a.querySelector('.pv').textContent = d.counts ? '미리보기: ' + d.counts.map(c => c.name.slice(0, 2) + ' ' + c.votes).join(' · ') : '';
+}
+
+let confettiOn = false;
+function confetti() {
+  const cv = $('cf'), ctx = cv.getContext('2d'); const dpr = devicePixelRatio || 1;
+  const fit = () => { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; }; fit(); addEventListener('resize', fit);
+  const cols = ['#F9CA2E', '#ffffff', '#7fd3ff', '#ff8fa3', '#9be15d'];
+  const P = []; const add = n => { for (let i = 0; i < n; i++) P.push({ x: Math.random() * cv.width, y: -20 * dpr - Math.random() * cv.height * .5, w: (6 + Math.random() * 8) * dpr, h: (8 + Math.random() * 10) * dpr, vy: (2 + Math.random() * 3) * dpr, vx: (Math.random() - .5) * 2 * dpr, r: Math.random() * 6, vr: (Math.random() - .5) * .25, c: cols[(Math.random() * cols.length) | 0] }); };
+  add(220); confettiOn = true; let t = 0;
+  (function f() {
+    if (!confettiOn) { ctx.clearRect(0, 0, cv.width, cv.height); return; }
+    ctx.clearRect(0, 0, cv.width, cv.height); t++;
+    if (t % 40 === 0 && P.length < 400) add(30);
+    for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      if (p.y > cv.height + 30) { P.splice(i, 1); continue; }
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, Math.abs(Math.cos(p.r)) * p.h + 2); ctx.restore(); }
+    requestAnimationFrame(f);
+  })();
+}
+function celebrate(on) {
+  if (!on) { $('cele').classList.remove('show'); confettiOn = false; return; }
+  if (!last || !last.counts) return;
+  const max = Math.max(...last.counts.map(c => c.votes));
+  const tops = last.counts.filter(c => c.votes === max);
+  $('winname').innerHTML = ''; tops.forEach(c => { const d = document.createElement('div'); d.textContent = c.name; $('winname').appendChild(d); });
+  $('winsub').innerHTML = (tops.length > 1 ? '공동 1위 · ' : '') + '<b>' + max + '표</b> 획득';
+  $('cele').classList.remove('show'); void $('cele').offsetWidth; $('cele').classList.add('show'); confetti();
 }
 async function load() {
   try {
