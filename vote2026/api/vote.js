@@ -1,5 +1,5 @@
 // 우수 발표 권역 투표 — 서로 다른 2곳, 기기당 1회. 구글 시트(Apps Script)의 '투표' 탭에 한 줄씩 저장
-const CHOICES = ['강원권통일+센터', '경기권통일+센터', '인천권통일+센터', '충청권통일+센터', '호남권통일+센터'];
+const CHOICES = ['강원권 통일+센터', '경기권 통일+센터', '인천권 통일+센터', '충청권 통일+센터', '호남권 통일+센터'];
 const PICKS = 2;
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
 const kst = d => new Date(d.getTime() + 9 * 3600e3).toISOString().replace('T', ' ').slice(0, 19);
