@@ -15,7 +15,7 @@ export async function GET(req) {
   try {
     const j = await sheet({ type: 'tally' });
     if (!j.ok) return json({ error: 'store' }, 500);
-    const show = j.state === 'revealed' || isAdmin(key);
+    const show = j.state === 'revealed' || j.state === 'winner' || isAdmin(key);
     const out = { state: j.state, voters: j.voters, admin: isAdmin(key) };
     if (show) out.counts = CHOICES.map(c => ({ name: c, votes: j.counts[c] || 0 }));
     return json(out);
@@ -24,7 +24,7 @@ export async function GET(req) {
 export async function POST(req) {
   let b; try { b = await req.json(); } catch { return json({ error: 'bad json' }, 400); }
   if (!isAdmin(b?.key)) return json({ error: 'forbidden' }, 403);
-  if (!['open', 'closed', 'revealed'].includes(b.state)) return json({ error: 'state' }, 400);
+  if (!['open', 'closed', 'revealed', 'winner'].includes(b.state)) return json({ error: 'state' }, 400);
   try { const j = await sheet({ type: 'votestate', state: b.state }); return j.ok ? json({ ok: true, state: j.state }) : json({ error: 'store' }, 500); }
   catch (e) { return json({ error: 'store' }, 500); }
 }

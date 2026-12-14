@@ -125,17 +125,18 @@ function adminBar(d) {
   if (!a) {
     a = document.createElement('div'); a.className = 'admin hide';
     a.innerHTML = '<button data-s="open">투표 받기</button><button data-s="closed">마감</button><button data-s="revealed">결과 공개</button><button data-c="1" id="cbtn">1위 축하</button><span class="pv"></span>';
-    a.onclick = async e => { if (e.target.dataset?.c) { const on = !$('cele').classList.contains('show'); celebrate(on); e.target.textContent = on ? '결과로 돌아가기' : '1위 축하'; return; } const s = e.target.dataset?.s; if (!s) return; if (s === 'revealed' && !confirm('결과를 화면에 공개할까요?')) return;
+    a.onclick = async e => { let s = e.target.dataset?.s; if (e.target.dataset?.c) s = (last && last.state === 'winner') ? 'revealed' : 'winner'; if (!s) return; if (s === 'revealed' && !e.target.dataset?.c && !confirm('결과를 화면에 공개할까요?')) return;
       e.target.disabled = true; await fetch('/api/result', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: KEY, state: s }) }); e.target.disabled = false; load(); };
     document.body.appendChild(a);
   }
-  a.querySelectorAll('button[data-s]').forEach(b => b.classList.toggle('on', b.dataset.s === d.state));
-  $('cbtn').style.display = d.state === 'revealed' ? '' : 'none';
-  if (d.state !== 'revealed' && $('cele').classList.contains('show')) { celebrate(false); $('cbtn').textContent = '1위 축하'; }
+  a.querySelectorAll('button[data-s]').forEach(b => b.classList.toggle('on', b.dataset.s === d.state || (b.dataset.s === 'revealed' && d.state === 'winner')));
+  $('cbtn').style.display = (d.state === 'revealed' || d.state === 'winner') ? '' : 'none';
+  $('cbtn').textContent = d.state === 'winner' ? '결과로 돌아가기' : '1위 축하';
+  $('cbtn').classList.toggle('on', d.state === 'winner');
   a.querySelector('.pv').textContent = d.counts ? '미리보기: ' + d.counts.map(c => c.name.slice(0, 2) + ' ' + c.votes).join(' · ') : '';
 }
 
-let confettiOn = false;
+let confettiOn = false, celeSig = '';
 function confetti() {
   const cv = $('cf'), ctx = cv.getContext('2d'); const dpr = devicePixelRatio || 1;
   const fit = () => { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; }; fit(); addEventListener('resize', fit);
@@ -166,7 +167,10 @@ async function load() {
     const r = await fetch('/api/result' + (KEY ? '?key=' + encodeURIComponent(KEY) : ''), { cache: 'no-store' });
     const d = await r.json(); if (!r.ok) throw 0;
     $('err').textContent = '';
-    if (d.state === 'revealed' && d.counts) revealView(d); else waitView(d);
+    if ((d.state === 'revealed' || d.state === 'winner') && d.counts) revealView(d); else waitView(d);
+    last = d;
+    const showing = $('cele').classList.contains('show');
+    if (d.state === 'winner') { const sig = JSON.stringify(d.counts); if (!showing || celeSig !== sig) { celeSig = sig; celebrate(true); } } else if (showing) { celebrate(false); celeSig = ''; }
     adminBar(d); last = d;
   } catch (e) { $('err').textContent = '연결 재시도 중…'; }
 }
